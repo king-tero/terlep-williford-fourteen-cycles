@@ -7,11 +7,23 @@ from common import require
 
 class Field:
     def __init__(self, q):
-        require(q in (3, 5, 7, 9, 11, 25), "unsupported field order for polygon enumeration")
+        require(q in (2, 3, 4, 5, 7, 8, 9, 11, 16, 25), "unsupported field order for polygon enumeration")
         self.q = q
-        self.p = {9: 3, 25: 5}.get(q, q)
+        self.p = {4: 2, 8: 2, 9: 3, 16: 2, 25: 5}.get(q, q)
         self.add = [[(a + b) % q for b in range(q)] for a in range(q)]
         self.mul = [[a * b % q for b in range(q)] for a in range(q)]
+        if q in (4, 8, 16):
+            modulus = {4: 0b111, 8: 0b1011, 16: 0b10011}[q]
+            for a, b in product(range(q), repeat=2):
+                self.add[a][b] = a ^ b
+                z, t = 0, a
+                for bit in range(q.bit_length() - 1):
+                    if b >> bit & 1:
+                        z ^= t
+                    t <<= 1
+                    if t >= q:
+                        t ^= modulus
+                self.mul[a][b] = z
         if q in (9, 25):
             p = self.p
             offset = 1 if q == 9 else 2
@@ -35,7 +47,7 @@ def moments(xs, ys, f):
             add[x][u],
             add[add[mul[x][x]][mul[x][u]]][mul[u][u]],
             add[y][v],
-            add[add[mul[2][mul[x][y]]][mul[x][v]]][add[mul[u][y]][mul[2][mul[u][v]]]],
+            add[add[mul[2 % f.p][mul[x][y]]][mul[x][v]]][add[mul[u][y]][mul[2 % f.p][mul[u][v]]]],
             add[add[mul[y][y]][mul[y][v]]][mul[v][v]],
         ]
         out = [add[a][mul[w][b]] for a, b in zip(out, terms)]

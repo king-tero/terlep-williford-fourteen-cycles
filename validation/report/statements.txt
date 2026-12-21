@@ -41,9 +41,9 @@ constructor:
     (e : p.e + l.l7 = p.x * l.l6 + p.y * l.l4 - 3 * p.b * l.l2 + 2 * p.c * l.m)
     (f : p.f + l.l8 = 2 * p.y * l.l6 - 3 * p.d * l.l2 + p.e * l.m) : Heptagon.Incident p l
 def Heptagon.twGraph.{u_1} : (F : Type u_1) → [Field F] → SimpleGraph (Heptagon.TWPoint F ⊕ Heptagon.TWLine F) :=
-fun F [Field F] =>
+fun (F : Type u_1) [Field F] =>
   {
-    Adj := fun x x_1 =>
+    Adj := fun (x x_1 : Heptagon.TWPoint F ⊕ Heptagon.TWLine F) =>
       match x, x_1 with
       | Sum.inl p, Sum.inr l => Heptagon.Incident p l
       | Sum.inr l, Sum.inl p => Heptagon.Incident p l
@@ -68,31 +68,149 @@ constructor:
     (i5 : Heptagon.Incident p5 l5 ∧ Heptagon.Incident p6 l5) (i6 : Heptagon.Incident p6 l6 ∧ Heptagon.Incident p0 l6) :
     Heptagon.SevenIncidences p0 p1 p2 p3 p4 p5 p6 l0 l1 l2 l3 l4 l5 l6
 def Heptagon.turn.{u_1} : {F : Type u_1} → [Field F] → F × F → F × F → F × F → F :=
-fun {F} [Field F] p q r => Heptagon.cross (q - p) (r - p)
+fun {F : Type u_1} [Field F] (p q r : F × F) => Heptagon.cross (q - p) (r - p)
 def Heptagon.Proper.{u_1} : {F : Type u_1} → [Field F] → F × F → F × F → F × F → F × F → F × F → F × F → F × F → Prop :=
-fun {F} [Field F] p0 p1 p2 p3 p4 p5 p6 =>
+fun {F : Type u_1} [Field F] (p0 p1 p2 p3 p4 p5 p6 : F × F) =>
   Heptagon.turn p6 p0 p1 ≠ 0 ∧
     Heptagon.turn p0 p1 p2 ≠ 0 ∧
       Heptagon.turn p1 p2 p3 ≠ 0 ∧
         Heptagon.turn p2 p3 p4 ≠ 0 ∧
           Heptagon.turn p3 p4 p5 ≠ 0 ∧ Heptagon.turn p4 p5 p6 ≠ 0 ∧ Heptagon.turn p5 p6 p0 ≠ 0
 def Heptagon.cross.{u_1} : {F : Type u_1} → [Field F] → F × F → F × F → F :=
-fun {F} [Field F] p q => p.1 * q.2 - q.1 * p.2
+fun {F : Type u_1} [Field F] (p q : F × F) => p.1 * q.2 - q.1 * p.2
 def Heptagon.cyclicSum.{u_1} : {F : Type u_1} →
   [Field F] → (F × F → F × F → F) → F × F → F × F → F × F → F × F → F × F → F × F → F × F → F :=
-fun {F} [Field F] f p0 p1 p2 p3 p4 p5 p6 => f p0 p1 + f p1 p2 + f p2 p3 + f p3 p4 + f p4 p5 + f p5 p6 + f p6 p0
+fun {F : Type u_1} [Field F] (f : F × F → F × F → F) (p0 p1 p2 p3 p4 p5 p6 : F × F) =>
+  f p0 p1 + f p1 p2 + f p2 p3 + f p3 p4 + f p4 p5 + f p5 p6 + f p6 p0
 def Heptagon.SixMoments.{u_1} : {F : Type u_1} →
   [Field F] → F × F → F × F → F × F → F × F → F × F → F × F → F × F → Prop :=
-fun {F} [Field F] p0 p1 p2 p3 p4 p5 p6 =>
+fun {F : Type u_1} [Field F] (p0 p1 p2 p3 p4 p5 p6 : F × F) =>
   Heptagon.cyclicSum Heptagon.cross p0 p1 p2 p3 p4 p5 p6 = 0 ∧
-    Heptagon.cyclicSum (fun p q => Heptagon.cross p q * (p.1 + q.1)) p0 p1 p2 p3 p4 p5 p6 = 0 ∧
-      Heptagon.cyclicSum (fun p q => Heptagon.cross p q * (p.1 ^ 2 + p.1 * q.1 + q.1 ^ 2)) p0 p1 p2 p3 p4 p5 p6 = 0 ∧
-        Heptagon.cyclicSum (fun p q => Heptagon.cross p q * (p.2 + q.2)) p0 p1 p2 p3 p4 p5 p6 = 0 ∧
-          Heptagon.cyclicSum (fun p q => Heptagon.cross p q * (2 * p.1 * p.2 + p.1 * q.2 + q.1 * p.2 + 2 * q.1 * q.2))
-                p0 p1 p2 p3 p4 p5 p6 =
+    Heptagon.cyclicSum (fun (p q : F × F) => Heptagon.cross p q * (p.1 + q.1)) p0 p1 p2 p3 p4 p5 p6 = 0 ∧
+      Heptagon.cyclicSum (fun (p q : F × F) => Heptagon.cross p q * (p.1 ^ 2 + p.1 * q.1 + q.1 ^ 2)) p0 p1 p2 p3 p4 p5
+            p6 =
+          0 ∧
+        Heptagon.cyclicSum (fun (p q : F × F) => Heptagon.cross p q * (p.2 + q.2)) p0 p1 p2 p3 p4 p5 p6 = 0 ∧
+          Heptagon.cyclicSum
+                (fun (p q : F × F) => Heptagon.cross p q * (2 * p.1 * p.2 + p.1 * q.2 + q.1 * p.2 + 2 * q.1 * q.2)) p0
+                p1 p2 p3 p4 p5 p6 =
               0 ∧
-            Heptagon.cyclicSum (fun p q => Heptagon.cross p q * (p.2 ^ 2 + p.2 * q.2 + q.2 ^ 2)) p0 p1 p2 p3 p4 p5 p6 =
+            Heptagon.cyclicSum (fun (p q : F × F) => Heptagon.cross p q * (p.2 ^ 2 + p.2 * q.2 + q.2 ^ 2)) p0 p1 p2 p3
+                p4 p5 p6 =
               0
+def Heptagon.HexProper.{u_1} : {F : Type u_1} → [Field F] → F × F → F × F → F × F → F × F → F × F → F × F → Prop :=
+fun {F : Type u_1} [Field F] (p0 p1 p2 p3 p4 p5 : F × F) =>
+  Heptagon.turn p5 p0 p1 ≠ 0 ∧
+    Heptagon.turn p0 p1 p2 ≠ 0 ∧
+      Heptagon.turn p1 p2 p3 ≠ 0 ∧ Heptagon.turn p2 p3 p4 ≠ 0 ∧ Heptagon.turn p3 p4 p5 ≠ 0 ∧ Heptagon.turn p4 p5 p0 ≠ 0
+def Heptagon.hexA.{u_1} : {F : Type u_1} → [Field F] → F × F → F × F → F × F → F × F → F × F → F × F → F :=
+fun {F : Type u_1} [Field F] => Heptagon.hexSum Heptagon.cross
+def Heptagon.hexB.{u_1} : {F : Type u_1} → [Field F] → F × F → F × F → F × F → F × F → F × F → F × F → F :=
+fun {F : Type u_1} [Field F] => Heptagon.hexSum fun (p q : F × F) => Heptagon.cross p q * (p.1 + q.1)
+def Heptagon.hexE.{u_1} : {F : Type u_1} → [Field F] → F × F → F × F → F × F → F × F → F × F → F × F → F :=
+fun {F : Type u_1} [Field F] => Heptagon.hexSum fun (p q : F × F) => Heptagon.cross p q * (p.2 + q.2)
+def Heptagon.hexC.{u_1} : {F : Type u_1} → [Field F] → F × F → F × F → F × F → F × F → F × F → F × F → F :=
+fun {F : Type u_1} [Field F] =>
+  Heptagon.hexSum fun (p q : F × F) => Heptagon.cross p q * (p.1 ^ 2 + p.1 * q.1 + q.1 ^ 2)
+def Heptagon.hexG.{u_1} : {F : Type u_1} → [Field F] → F × F → F × F → F × F → F × F → F × F → F × F → F :=
+fun {F : Type u_1} [Field F] =>
+  Heptagon.hexSum fun (p q : F × F) => Heptagon.cross p q * (2 * p.1 * p.2 + p.1 * q.2 + q.1 * p.2 + 2 * q.1 * q.2)
+def Heptagon.hexH.{u_1} : {F : Type u_1} → [Field F] → F × F → F × F → F × F → F × F → F × F → F × F → F :=
+fun {F : Type u_1} [Field F] =>
+  Heptagon.hexSum fun (p q : F × F) => Heptagon.cross p q * (p.2 ^ 2 + p.2 * q.2 + q.2 ^ 2)
+def Heptagon.RootTwelve.{u_1} : {F : Type u_1} →
+  [Field F] → Heptagon.TWPoint F → Heptagon.TWLine F → Type (max 0 u_1) :=
+fun {F : Type u_1} [Field F] (p : Heptagon.TWPoint F) (l : Heptagon.TWLine F) =>
+  { z : (Fin 6 → Heptagon.TWPoint F) × (Fin 6 → Heptagon.TWLine F) //
+    z.1 0 = p ∧
+      z.2 0 = l ∧
+        Function.Injective z.1 ∧
+          Function.Injective z.2 ∧
+            ∀ (i : Fin 6), Heptagon.Incident (z.1 i) (z.2 i) ∧ Heptagon.Incident (z.1 (i + 1)) (z.2 i) }
+@[reducible] def Heptagon.RootCopies.{u_1} : {F : Type u_1} →
+  [Field F] → Heptagon.TWPoint F → Heptagon.TWLine F → Type (max 0 u_1) :=
+fun {F : Type u_1} [Field F] (p : Heptagon.TWPoint F) (l : Heptagon.TWLine F) =>
+  { f : Fin 12 → Heptagon.TWPoint F ⊕ Heptagon.TWLine F //
+    f 0 = Sum.inl p ∧
+      f 1 = Sum.inr l ∧
+        Function.Injective f ∧
+          ∀ (i j : Fin 12), (SimpleGraph.cycleGraph 12).Adj i j → (Heptagon.twGraph F).Adj (f i) (f j) }
+def Heptagon.arraySupport.{u_1} : {F : Type u_1} →
+  (Fin 6 → Heptagon.TWPoint F) → (Fin 6 → Heptagon.TWLine F) → Set (Heptagon.TWPoint F × Heptagon.TWLine F) :=
+fun {F : Type u_1} (P : Fin 6 → Heptagon.TWPoint F) (L : Fin 6 → Heptagon.TWLine F) =>
+  {e : Heptagon.TWPoint F × Heptagon.TWLine F | ∃ (i : Fin 6), e = (P i, L i) ∨ e = (P (i + 1), L i)}
+def Heptagon.twelveSupport.{u_1} : {F : Type u_1} →
+  [inst : Field F] →
+    (p : Heptagon.TWPoint F) →
+      (l : Heptagon.TWLine F) → Heptagon.RootTwelve p l → Set (Heptagon.TWPoint F × Heptagon.TWLine F) :=
+fun {F : Type u_1} [Field F] (p : Heptagon.TWPoint F) (l : Heptagon.TWLine F) (z : Heptagon.RootTwelve p l) =>
+  Heptagon.arraySupport (↑z).1 (↑z).2
+def Heptagon.TwelveSupports.{u_2} : (F : Type u_2) → [Field F] → Type (max 0 u_2) :=
+fun (F : Type u_2) [Field F] =>
+  { S : Set (Heptagon.TWPoint F × Heptagon.TWLine F) //
+    ∃ (p : Heptagon.TWPoint F) (l : Heptagon.TWLine F) (z : Heptagon.RootTwelve p l), S = Heptagon.twelveSupport p l z }
+def Heptagon.twelveNumber : ℕ → ℤ → ℤ :=
+fun (p : ℕ) (q : ℤ) =>
+  (q - 1) ^ 2 *
+    if p = 2 then (q - 2) * (q ^ 3 - 7 * q ^ 2 + 36 * q - 54)
+    else if p = 3 then 2 * q ^ 2 - 11 * q + 18 else q ^ 2 - 7 * q + 16
+def Heptagon.HexTest.{u_1} : {F : Type u_1} → [Field F] → (Fin 6 → F × F) → Prop :=
+fun {F : Type u_1} [Field F] (P : Fin 6 → F × F) =>
+  P 0 = (0, 0) ∧
+    (P 1).2 = 0 ∧
+      (∀ (i : Fin 6), (P i).1 ≠ (P (i + 1)).1) ∧
+        Heptagon.HexProper (P 0) (P 1) (P 2) (P 3) (P 4) (P 5) ∧
+          Heptagon.hexA (P 0) (P 1) (P 2) (P 3) (P 4) (P 5) = 0 ∧
+            Heptagon.hexB (P 0) (P 1) (P 2) (P 3) (P 4) (P 5) = 0 ∧
+              Heptagon.hexC (P 0) (P 1) (P 2) (P 3) (P 4) (P 5) = 0 ∧
+                2 * Heptagon.hexE (P 0) (P 1) (P 2) (P 3) (P 4) (P 5) = 0 ∧
+                  2 * Heptagon.hexG (P 0) (P 1) (P 2) (P 3) (P 4) (P 5) = 0 ∧
+                    6 * Heptagon.hexH (P 0) (P 1) (P 2) (P 3) (P 4) (P 5) = 0
+@[reducible] def Heptagon.RootHex.{u_2} : (F : Type u_2) → [Field F] → Type (max 0 u_2) :=
+fun (F : Type u_2) [Field F] => { P : Fin 6 → F × F // Heptagon.HexTest P }
+def Heptagon.SideOK.{u_1} : {F : Type u_1} → [Field F] → F → F → F → Prop :=
+fun {F : Type u_1} [Field F] (u v h : F) =>
+  u ≠ 0 ∧ u ≠ v ∧ u ≠ (h + 1) * v ∧ u ≠ 2 * h * v ∧ u ≠ (2 * h - 1) * v ∧ u ≠ (h - 1) * v
+def Heptagon.OddOK.{u_1} : {F : Type u_1} → [Field F] → F → F → F → F → F → Prop :=
+fun {F : Type u_1} [Field F] (u w h v r : F) =>
+  u ≠ 0 ∧ w ≠ 0 ∧ h ≠ 0 ∧ h ≠ 1 ∧ r ≠ 0 ∧ (r = -h ∧ Heptagon.SideOK u v h ∨ 3 = 0 ∧ v = 0)
+@[reducible] def Heptagon.OddData.{u_2} : (F : Type u_2) → [Field F] → Type (max 0 u_2) :=
+fun (F : Type u_2) [Field F] => { z : F × F × F × F × F // Heptagon.OddOK z.1 z.2.1 z.2.2.1 z.2.2.2.1 z.2.2.2.2 }
+def Heptagon.SlopeOK.{u_1} : {F : Type u_1} → [Field F] → (Fin 6 → F) → (Fin 6 → F) → Prop :=
+fun {F : Type u_1} [Field F] (x b : Fin 6 → F) =>
+  x 0 = 0 ∧ (∀ (i : Fin 6), x i ≠ x (i + 1)) ∧ (∀ (i : Fin 6), b i ≠ 0) ∧ ∀ j ≤ 4, ∑ i : Fin 6, b i * x i ^ j = 0
+@[reducible] def Heptagon.SlopeData.{u_2} : (F : Type u_2) → [Field F] → Type (max 0 u_2) :=
+fun (F : Type u_2) [Field F] => { z : (Fin 6 → F) × (Fin 6 → F) // Heptagon.SlopeOK z.1 z.2 }
+@[reducible] def Heptagon.Fibre.{u_1} : Type u_1 → Type u_1 :=
+fun (F : Type u_1) => Fin 6 → F
+def Heptagon.voltage.{u_1} : {F : Type u_1} → [Field F] → F × F → F × F → Heptagon.Fibre F :=
+fun {F : Type u_1} [Field F] (P Q : F × F) =>
+  ![Heptagon.cross P Q, Heptagon.cross P Q * (P.1 + Q.1), Heptagon.cross P Q * (P.1 ^ 2 + P.1 * Q.1 + Q.1 ^ 2),
+    2 * (Heptagon.cross P Q * (P.2 + Q.2)),
+    2 * (Heptagon.cross P Q * (2 * P.1 * P.2 + P.1 * Q.2 + Q.1 * P.2 + 2 * Q.1 * Q.2)),
+    6 * (Heptagon.cross P Q * (P.2 ^ 2 + P.2 * Q.2 + Q.2 ^ 2))]
+def Heptagon.approach.{u_1} : {F : Type u_1} → [Field F] → F × F → Heptagon.Fibre F :=
+fun {F : Type u_1} [Field F] (P : F × F) => if P.1 = 0 then Heptagon.voltage (1, 0) P else 0
+def Heptagon.triShift.{u_1} : {F : Type u_1} → [Field F] → F → F → F → Heptagon.Fibre F :=
+fun {F : Type u_1} [Field F] (x u v : F) =>
+  ![x * v, x * v * (x + u), x * v * (x ^ 2 + x * u + u ^ 2), 2 * x * v ^ 2, 2 * x * v ^ 2 * (x + 2 * u), 6 * x * v ^ 3]
+def Heptagon.Movable.{u_1} : {F : Type u_1} → [Field F] → [Fintype F] → Heptagon.Fibre F → Prop :=
+fun {F : Type u_1} [Field F] [Fintype F] (z : Heptagon.Fibre F) =>
+  (Fintype.card F = 2 → z 0 = 0) ∧
+    (Fintype.card F ≤ 3 → z 1 = 0) ∧
+      (Fintype.card F ≤ 4 → z 2 = if Fintype.card F = 3 then z 0 else 0) ∧
+        (2 = 0 → z 3 = 0 ∧ z 4 = 0) ∧ (6 = 0 → z 5 = 0)
+def Heptagon.fixedIndex : ℕ → ℕ → Fin 6 → Prop :=
+fun (q p : ℕ) => ![q = 2, q ≤ 3, q ≤ 4, p = 2, p = 2, p = 2 ∨ p = 3]
+@[reducible] def Heptagon.ComponentLabel.{u_2} : (F : Type u_2) → [Field F] → [Fintype F] → Type (max u_2 0) :=
+fun (F : Type u_2) [Field F] [Fintype F] => { i : Fin 6 // Heptagon.fixedIndex (Fintype.card F) (ringChar F) i } → F
+def Heptagon.fibreLabel.{u_1} : {F : Type u_1} →
+  [inst : Field F] → [inst_1 : Fintype F] → Heptagon.Fibre F → Heptagon.ComponentLabel F :=
+fun {F : Type u_1} [Field F] [Fintype F] (z : Heptagon.Fibre F)
+    (i : { i : Fin 6 // Heptagon.fixedIndex (Fintype.card F) (ringChar F) i }) =>
+  z ↑i - if ↑i = 2 ∧ Fintype.card F = 3 then z 0 else 0
+def Heptagon.inactive : ℕ → ℕ :=
+fun (p : ℕ) => if p = 2 then 3 else if p = 3 then 1 else 0
 Heptagon.no_fourteen_walk.{u_1} {F : Type u_1} [Field F] (h2 : 2 ≠ 0) (h3 : 3 ≠ 0)
   (p0 p1 p2 p3 p4 p5 p6 : Heptagon.TWPoint F) (l0 l1 l2 l3 l4 l5 l6 : Heptagon.TWLine F)
   (hi : Heptagon.SevenIncidences p0 p1 p2 p3 p4 p5 p6 l0 l1 l2 l3 l4 l5 l6)
@@ -121,7 +239,7 @@ Heptagon.sixMoments_affine_iff.{u_1} {F : Type u_1} [Field F] (a b c d x y : F) 
     Heptagon.SixMoments p0 p1 p2 p3 p4 p5 p6
 Heptagon.exists_normalized_heptagon.{u_1} {F : Type u_1} [Field F] (p0 p1 p2 p3 p4 p5 p6 : F × F)
   (hm : Heptagon.SixMoments p0 p1 p2 p3 p4 p5 p6) (hp : Heptagon.Proper p0 p1 p2 p3 p4 p5 p6) :
-  ∃ u z d v r s t w,
+  ∃ (u : F) (z : F) (d : F) (v : F) (r : F) (s : F) (t : F) (w : F),
     Heptagon.SixMoments (0, 0) (1, 0) (0, 1) (u, r) (z, s) (d, t) (v, w) ∧
       Heptagon.Proper (0, 0) (1, 0) (0, 1) (u, r) (z, s) (d, t) (v, w)
 Heptagon.quotient_constant.{u_1} {F : Type u_1} [Field F] (u z d v r s t w T : F)
@@ -139,3 +257,124 @@ Heptagon.cycle14_exceptional.{u_1} {F : Type u_1} [Field F] (θ : F) (h0 : θ �
   (SimpleGraph.cycleGraph 14).IsContained (Heptagon.twGraph F)
 Heptagon.cycle14_free_of_small_card.{u_1} {F : Type u_1} [Field F] [Fintype F] (hc : Fintype.card F ≤ 2) :
   (SimpleGraph.cycleGraph 14).Free (Heptagon.twGraph F)
+Heptagon.tw_girth.{u_1} (F : Type u_1) [Field F] : (Heptagon.twGraph F).girth = if ringChar F = 2 then 8 else 12
+Heptagon.cycle8_of_two.{u_1} {F : Type u_1} [Field F] (h2 : 2 = 0) :
+  (SimpleGraph.cycleGraph 8).IsContained (Heptagon.twGraph F)
+Heptagon.cycle12_of_odd.{u_1} {F : Type u_1} [Field F] (h2 : 2 ≠ 0) :
+  (SimpleGraph.cycleGraph 12).IsContained (Heptagon.twGraph F)
+Heptagon.hex_parallel_lines.{u_1} {F : Type u_1} [Field F] (p0 p1 p2 p3 p4 p5 : F × F) (h2 : 2 ≠ 0)
+  (hA : Heptagon.hexA p0 p1 p2 p3 p4 p5 = 0) (hB : Heptagon.hexB p0 p1 p2 p3 p4 p5 = 0)
+  (hE : Heptagon.hexE p0 p1 p2 p3 p4 p5 = 0)
+  (hz : 4 * Heptagon.hexC p0 p1 p2 p3 p4 p5 * Heptagon.hexH p0 p1 p2 p3 p4 p5 - Heptagon.hexG p0 p1 p2 p3 p4 p5 ^ 2 = 0)
+  (hp : Heptagon.HexProper p0 p1 p2 p3 p4 p5) :
+  ∃ (a : F) (b : F) (c : F) (d : F),
+    (a ≠ 0 ∨ b ≠ 0) ∧
+      c ≠ d ∧
+        a * p0.1 + b * p0.2 = c ∧
+          a * p2.1 + b * p2.2 = c ∧
+            a * p4.1 + b * p4.2 = c ∧ a * p1.1 + b * p1.2 = d ∧ a * p3.1 + b * p3.2 = d ∧ a * p5.1 + b * p5.2 = d
+Heptagon.tw_edge_transitive.{u_1} {F : Type u_1} [Field F] (p q : Heptagon.TWPoint F) (l m : Heptagon.TWLine F)
+  (hp : Heptagon.Incident p l) (hq : Heptagon.Incident q m) :
+  ∃ (f : Heptagon.twGraph F ≃g Heptagon.twGraph F), f (Sum.inl p) = Sum.inl q ∧ f (Sum.inr l) = Sum.inr m
+Heptagon.root_copy_equiv.{u_1} {F : Type u_1} [Field F] (p : Heptagon.TWPoint F) (l : Heptagon.TWLine F) :
+  Nonempty (Heptagon.RootTwelve p l ≃ Heptagon.RootCopies p l)
+Heptagon.root_twelve_equiv.{u_1} {F : Type u_1} [Field F] (p q : Heptagon.TWPoint F) (l m : Heptagon.TWLine F)
+  (hp : Heptagon.Incident p l) (hq : Heptagon.Incident q m) :
+  Nonempty (Heptagon.RootTwelve p l ≃ Heptagon.RootTwelve q m)
+Heptagon.root_hex_equiv.{u_2} (F : Type u_2) [Field F] :
+  Nonempty (Heptagon.RootTwelve (Heptagon.zeroPoint F) (Heptagon.zeroLine F) ≃ Heptagon.RootHex F)
+Heptagon.odd_hex_equiv.{u_2} (F : Type u_2) [Field F] (h2 : 2 ≠ 0) : Nonempty (Heptagon.RootHex F ≃ Heptagon.OddData F)
+Heptagon.even_hex_equiv.{u_2} (F : Type u_2) [Field F] (h2 : 2 = 0) :
+  Nonempty (Heptagon.RootHex F ≃ Heptagon.SlopeData F)
+Heptagon.odd_data_card.{u_2} (F : Type u_2) [Field F] [Fintype F] (h2 : 2 ≠ 0) :
+  have q := Fintype.card F;
+  Nat.card (Heptagon.OddData F) = (q - 1) ^ 2 * if ringChar F = 3 then 2 * q ^ 2 + 18 - 11 * q else q ^ 2 + 16 - 7 * q
+Heptagon.slope_data_card.{u_1} (F : Type u_1) [Field F] [Fintype F] :
+  have q := Fintype.card F;
+  Nat.card (Heptagon.SlopeData F) = (q - 1) ^ 2 * (q - 2) * (q ^ 3 + 36 * q - (7 * q ^ 2 + 54))
+Heptagon.twelve_double_count.{u_1} {F : Type u_1} [Field F] [Fintype F] (N : ℕ)
+  (h :
+    ∀ (p : Heptagon.TWPoint F) (l : Heptagon.TWLine F),
+      Heptagon.Incident p l → Nat.card (Heptagon.RootTwelve p l) = N) :
+  12 * Nat.card (Heptagon.TwelveSupports F) = Fintype.card F ^ 9 * N
+Heptagon.twelve_per_edge.{u_1} {F : Type u_1} [Field F] [Fintype F] (p : Heptagon.TWPoint F) (l : Heptagon.TWLine F)
+  (hp : Heptagon.Incident p l) :
+  ↑(Nat.card (Heptagon.RootCopies p l)) = Heptagon.twelveNumber (ringChar F) ↑(Fintype.card F)
+Heptagon.twelve_total.{u_2} (F : Type u_2) [Field F] [Fintype F] :
+  12 * ↑(Nat.card (Heptagon.TwelveSupports F)) =
+    ↑(Fintype.card F) ^ 9 * Heptagon.twelveNumber (ringChar F) ↑(Fintype.card F)
+Heptagon.tw_degree.{u_1} {F : Type u_1} [Field F] [Fintype F] (v : Heptagon.TWPoint F ⊕ Heptagon.TWLine F) :
+  Nat.card ↑((Heptagon.twGraph F).neighborSet v) = Fintype.card F
+Heptagon.tw_vertices.{u_2} (F : Type u_2) [Field F] [Fintype F] :
+  Nat.card (Heptagon.TWPoint F ⊕ Heptagon.TWLine F) = 2 * Fintype.card F ^ 8
+Heptagon.incident_card.{u_2} (F : Type u_2) [Field F] [Fintype F] :
+  Nat.card { e : Heptagon.TWPoint F × Heptagon.TWLine F // Heptagon.Incident e.1 e.2 } = Fintype.card F ^ 9
+Heptagon.tw_edges.{u_2} (F : Type u_2) [Field F] [Fintype F] :
+  Nat.card ↑(Heptagon.twGraph F).edgeSet = Fintype.card F ^ 9
+Heptagon.tw_extremal.{u_2} (F : Type u_2) [Field F] [Fintype F] (h2 : 2 ≠ 0) (h3 : 3 ≠ 0) :
+  Fintype.card F ^ 9 ≤ SimpleGraph.extremalNumber (2 * Fintype.card F ^ 8) (SimpleGraph.cycleGraph 14)
+Heptagon.component_equiv.{u_2} (F : Type u_2) [Field F] [Fintype F] :
+  Nonempty ((Heptagon.twGraph F).ConnectedComponent ≃ Heptagon.ComponentLabel F)
+Heptagon.tw_components.{u_2} (F : Type u_2) [Field F] [Fintype F] :
+  Nat.card (Heptagon.twGraph F).ConnectedComponent =
+    Fintype.card F ^ (Heptagon.inactive (ringChar F) + (5 - Fintype.card F))
+Heptagon.tw_connected_iff.{u_2} (F : Type u_2) [Field F] [Fintype F] : (Heptagon.twGraph F).Connected ↔ 5 ≤ ringChar F
+Heptagon.movable_voltage.{u_1} {F : Type u_1} [Field F] [Fintype F] (P Q : F × F) (h : P.1 ≠ Q.1) :
+  Heptagon.Movable (Heptagon.approach P + Heptagon.voltage P Q - Heptagon.approach Q)
+Heptagon.head_mem.{u_1} {F : Type u_1} [Field F] [Fintype F] (S : AddSubgroup (Heptagon.Fibre F))
+  (h : ∀ (u a : F), u ≠ 0 → u ≠ 1 → ![a, a * (1 + u), a * (1 + u + u ^ 2), 0, 0, 0] ∈ S) (z : Heptagon.Fibre F)
+  (hz : Heptagon.Movable z) : ![z 0, z 1, z 2, 0, 0, 0] ∈ S
+Heptagon.tail_mem.{u_1} {F : Type u_1} [Field F] (S : AddSubgroup (Heptagon.Fibre F))
+  (ht : ∀ (x u v : F), x ≠ 0 → u ≠ 0 → x ≠ u → Heptagon.triShift x u v ∈ S) (a b c : F) (h2 : 2 = 0 → a = 0 ∧ b = 0)
+  (h6 : 6 = 0 → c = 0) : ![0, 0, 0, a, b, c] ∈ S
+Heptagon.reach_triangle.{u_1} {F : Type u_1} [Field F] (z : Heptagon.Fibre F) (x u v : F) (hx : x ≠ 0) (hu : u ≠ 0)
+  (h : x ≠ u) :
+  (Heptagon.twGraph F).Reachable (Sum.inl (Heptagon.overOrigin z))
+    (Sum.inl (Heptagon.overOrigin (z + Heptagon.triShift x u v)))
+Heptagon.reach_origin.{u_1} {F : Type u_1} [Field F] (p : Heptagon.TWPoint F) :
+  (Heptagon.twGraph F).Reachable (Sum.inl p)
+    (Sum.inl (Heptagon.overOrigin (Heptagon.pVolt p - Heptagon.approach (Heptagon.plane p))))
+Heptagon.quotient_at_vertices.{u_1} {F : Type u_1} [Field F] (u z d v r s t w : F)
+  (hm : Heptagon.SixMoments (0, 0) (1, 0) (0, 1) (u, r) (z, s) (d, t) (v, w)) :
+  Heptagon.turn (0, 1) (u, r) (z, s) * (u - 1) * (u - d) * (u - v) = Heptagon.scale u z d v ∧
+    Heptagon.turn (u, r) (z, s) (d, t) * z * (z - 1) * (z - v) = Heptagon.scale u z d v ∧
+      Heptagon.turn (z, s) (d, t) (v, w) * d * (d - 1) * (d - u) = Heptagon.scale u z d v ∧
+        Heptagon.turn (d, t) (v, w) (0, 0) * (v - 1) * (v - z) * (v - u) = Heptagon.scale u z d v ∧
+          z * d * ((u + r - 1) * v - u * w) = Heptagon.scale u z d v
+Heptagon.nonzero_scale.{u_1} {F : Type u_1} [Field F] (u z d v r s t w : F)
+  (hm : Heptagon.SixMoments (0, 0) (1, 0) (0, 1) (u, r) (z, s) (d, t) (v, w)) (hn : Heptagon.scale u z d v ≠ 0) :
+  (u ≠ 0 ∨ v ≠ 0) ∧ d * z * (u - d) * (u - v) * (z - v) * (u - 1) * (v - 1) * (z - 1) * (d - 1) ≠ 0
+Heptagon.zero_scale.{u_1} {F : Type u_1} [Field F] (u z d v r s t w : F)
+  (hp : Heptagon.Proper (0, 0) (1, 0) (0, 1) (u, r) (z, s) (d, t) (v, w))
+  (hm : Heptagon.SixMoments (0, 0) (1, 0) (0, 1) (u, r) (z, s) (d, t) (v, w)) (he : Heptagon.scale u z d v = 0) :
+  (u = 1 ∨ z = 1 ∨ d = 1 ∨ v = 1) ∧
+    (u = 1 ∨ u = d ∨ u = v) ∧ (z = 0 ∨ z = 1 ∨ z = v) ∧ (d = 0 ∨ d = 1 ∨ d = u) ∧ (v = 1 ∨ v = z ∨ v = u)
+Heptagon.turn_affine.{u_1} {F : Type u_1} [Field F] (a b c d x y : F) (p q r : F × F) :
+  Heptagon.turn (Heptagon.affinePoint a b c d x y p) (Heptagon.affinePoint a b c d x y q)
+      (Heptagon.affinePoint a b c d x y r) =
+    (a * d - b * c) * Heptagon.turn p q r
+Heptagon.proper_affine.{u_1} {F : Type u_1} [Field F] (a b c d x y : F) (hdet : a * d - b * c ≠ 0)
+  (p0 p1 p2 p3 p4 p5 p6 : F × F) (hp : Heptagon.Proper p0 p1 p2 p3 p4 p5 p6) :
+  Heptagon.Proper (Heptagon.affinePoint a b c d x y p0) (Heptagon.affinePoint a b c d x y p1)
+    (Heptagon.affinePoint a b c d x y p2) (Heptagon.affinePoint a b c d x y p3) (Heptagon.affinePoint a b c d x y p4)
+    (Heptagon.affinePoint a b c d x y p5) (Heptagon.affinePoint a b c d x y p6)
+Heptagon.sixMoments_affine.{u_1} {F : Type u_1} [Field F] (a b c d x y : F) (p0 p1 p2 p3 p4 p5 p6 : F × F)
+  (hm : Heptagon.SixMoments p0 p1 p2 p3 p4 p5 p6) :
+  Heptagon.SixMoments (Heptagon.affinePoint a b c d x y p0) (Heptagon.affinePoint a b c d x y p1)
+    (Heptagon.affinePoint a b c d x y p2) (Heptagon.affinePoint a b c d x y p3) (Heptagon.affinePoint a b c d x y p4)
+    (Heptagon.affinePoint a b c d x y p5) (Heptagon.affinePoint a b c d x y p6)
+Heptagon.proper_rotate.{u_1} {F : Type u_1} [Field F] (p0 p1 p2 p3 p4 p5 p6 : F × F)
+  (hp : Heptagon.Proper p0 p1 p2 p3 p4 p5 p6) : Heptagon.Proper p1 p2 p3 p4 p5 p6 p0
+Heptagon.sixMoments_rotate.{u_1} {F : Type u_1} [Field F] (p0 p1 p2 p3 p4 p5 p6 : F × F)
+  (hm : Heptagon.SixMoments p0 p1 p2 p3 p4 p5 p6) : Heptagon.SixMoments p1 p2 p3 p4 p5 p6 p0
+Heptagon.turn_reverse.{u_1} {F : Type u_1} [Field F] (p q r : F × F) : Heptagon.turn r q p = -Heptagon.turn p q r
+Heptagon.proper_reverse.{u_1} {F : Type u_1} [Field F] (p0 p1 p2 p3 p4 p5 p6 : F × F)
+  (hp : Heptagon.Proper p0 p1 p2 p3 p4 p5 p6) : Heptagon.Proper p0 p6 p5 p4 p3 p2 p1
+Heptagon.sixMoments_reverse.{u_1} {F : Type u_1} [Field F] (p0 p1 p2 p3 p4 p5 p6 : F × F)
+  (hm : Heptagon.SixMoments p0 p1 p2 p3 p4 p5 p6) : Heptagon.SixMoments p0 p6 p5 p4 p3 p2 p1
+Heptagon.inverseAffinePoint_left.{u_1} {F : Type u_1} [Field F] (a b c d x y : F) (hdet : a * d - b * c ≠ 0)
+  (p : F × F) : Heptagon.inverseAffinePoint a b c d x y (Heptagon.affinePoint a b c d x y p) = p
+Heptagon.inverseAffinePoint_det.{u_1} {F : Type u_1} [Field F] (a b c d : F) :
+  d / (a * d - b * c) * (a / (a * d - b * c)) - -b / (a * d - b * c) * (-c / (a * d - b * c)) = 1 / (a * d - b * c)
+Heptagon.affinePoint_injective.{u_1} {F : Type u_1} [Field F] (a b c d x y : F) (hdet : a * d - b * c ≠ 0) :
+  Function.Injective (Heptagon.affinePoint a b c d x y)

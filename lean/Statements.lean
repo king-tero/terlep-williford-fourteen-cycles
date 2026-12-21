@@ -3,6 +3,8 @@ import Heptagon
 set_option autoImplicit false
 set_option warningAsError true
 
+set_option pp.funBinderTypes true
+
 #print Heptagon.TWPoint
 #print Heptagon.TWLine
 #print Heptagon.Incident
@@ -13,6 +15,35 @@ set_option warningAsError true
 #print Heptagon.cross
 #print Heptagon.cyclicSum
 #print Heptagon.SixMoments
+#print Heptagon.HexProper
+#print Heptagon.hexA
+#print Heptagon.hexB
+#print Heptagon.hexE
+#print Heptagon.hexC
+#print Heptagon.hexG
+#print Heptagon.hexH
+#print Heptagon.RootTwelve
+#print Heptagon.RootCopies
+#print Heptagon.arraySupport
+#print Heptagon.twelveSupport
+#print Heptagon.TwelveSupports
+#print Heptagon.twelveNumber
+#print Heptagon.HexTest
+#print Heptagon.RootHex
+#print Heptagon.SideOK
+#print Heptagon.OddOK
+#print Heptagon.OddData
+#print Heptagon.SlopeOK
+#print Heptagon.SlopeData
+#print Heptagon.Fibre
+#print Heptagon.voltage
+#print Heptagon.approach
+#print Heptagon.triShift
+#print Heptagon.Movable
+#print Heptagon.fixedIndex
+#print Heptagon.ComponentLabel
+#print Heptagon.fibreLabel
+#print Heptagon.inactive
 
 #check Heptagon.no_fourteen_walk
 #check Heptagon.cycle14_free
@@ -26,3 +57,45 @@ set_option warningAsError true
 #check Heptagon.impossible_of_nonzero_scale
 #check Heptagon.cycle14_exceptional
 #check Heptagon.cycle14_free_of_small_card
+#check Heptagon.tw_girth
+#check Heptagon.cycle8_of_two
+#check Heptagon.cycle12_of_odd
+#check Heptagon.hex_parallel_lines
+#check Heptagon.tw_edge_transitive
+#check Heptagon.root_copy_equiv
+#check Heptagon.root_twelve_equiv
+#check Heptagon.root_hex_equiv
+#check Heptagon.odd_hex_equiv
+#check Heptagon.even_hex_equiv
+#check Heptagon.odd_data_card
+#check Heptagon.slope_data_card
+#check Heptagon.twelve_double_count
+#check Heptagon.twelve_per_edge
+#check Heptagon.twelve_total
+#check Heptagon.tw_degree
+#check Heptagon.tw_vertices
+#check Heptagon.incident_card
+#check Heptagon.tw_edges
+#check Heptagon.tw_extremal
+#check Heptagon.component_equiv
+#check Heptagon.tw_components
+#check Heptagon.tw_connected_iff
+#check Heptagon.movable_voltage
+#check Heptagon.head_mem
+#check Heptagon.tail_mem
+#check Heptagon.reach_triangle
+#check Heptagon.reach_origin
+#check Heptagon.quotient_at_vertices
+#check Heptagon.nonzero_scale
+#check Heptagon.zero_scale
+#check Heptagon.turn_affine
+#check Heptagon.proper_affine
+#check Heptagon.sixMoments_affine
+#check Heptagon.proper_rotate
+#check Heptagon.sixMoments_rotate
+#check Heptagon.turn_reverse
+#check Heptagon.proper_reverse
+#check Heptagon.sixMoments_reverse
+#check Heptagon.inverseAffinePoint_left
+#check Heptagon.inverseAffinePoint_det
+#check Heptagon.affinePoint_injective

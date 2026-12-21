@@ -205,3 +205,16 @@ check("hex_alternating_G", hex_alternating[4] - 2 * hex_alternating[3])
 check("hex_alternating_H", hex_alternating[5].subs(t, (h - 1) * r / h) - r * (h - 1) * (h + r) / h)
 for i, expression in enumerate(hex_alternating):
     check("hex_family_moment_" + str(i), expression.subs({r: -h, t: 1 - h}))
+
+# Keep the remainders in the last elimination before substituting i and j.
+ii, jj = sp.symbols("i j")
+dd, tau = 1 - z, z - v
+ee = -z + tau*jj**2 + ii*(u-v+(v-dd)*jj)
+gg = -z + tau*jj**3 + ii**2*(u-v+(v-dd)*jj) + ii*(u-z+(z-dd)*jj**2)
+remainder = (u-dd)*ii - tau*(1-jj)
+check("last_E_remainder", ee+v+ii*(v-dd+(u-v)*jj)-(1+jj)*remainder)
+check("last_H_remainder", gg-ee-(ii+jj)*(ee+v)+jj*remainder)
+
+require(invariants([0, 1, 0, 1], [0, 0, 1, 1])[:3] == (0, 0, 0), "quadrilateral")
+require(invariants([0, 1, 0, 1, 0, 1], [0, 0, 1, 1, -1, 2]) == (0,)*6, "hexagon")
+print("Shortest-cycle polygons: PASS")

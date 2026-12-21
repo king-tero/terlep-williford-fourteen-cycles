@@ -1,0 +1,359 @@
+[
+  {
+    "key": "no_fourteen_walk",
+    "declaration": "Heptagon.no_fourteen_walk",
+    "statement": "Theorem 1. No seven points and seven lines in TW(k) form a cyclically nonbacktracking closed walk of length fourteen. Consecutive points and consecutive lines, including each last–first pair, must differ. Other repetitions are allowed.",
+    "quote": "If $k$ is a field of characteristic different from two and three,\nthen $\\TW(k)$ has no cyclically nonbacktracking closed walk of\nlength fourteen.",
+    "dependencies": [
+      "incidence_heptagon",
+      "no_planar_heptagon"
+    ],
+    "assumptions": [
+      "k is any field with 2 and 3 nonzero."
+    ],
+    "background": [
+      "TW",
+      "LSW",
+      "LW"
+    ]
+  },
+  {
+    "key": "cycle14_free",
+    "declaration": "Heptagon.cycle14_free",
+    "statement": "Theorem 1, graph formulation. The cycle graph on fourteen vertices admits no injective graph homomorphism into TW(k).",
+    "quote": "Theorem~\\ref{thm:main} recovers the exponent of Terlep and\nWilliford for every prime power of characteristic at least five.",
+    "dependencies": [
+      "no_fourteen_walk"
+    ],
+    "assumptions": [
+      "k is a field of characteristic different from two and three."
+    ],
+    "background": [
+      "TW",
+      "LSW",
+      "LW"
+    ]
+  },
+  {
+    "key": "cycle14_exceptional",
+    "declaration": "Heptagon.cycle14_exceptional",
+    "statement": "The constructive direction of Theorem 2. Given an element θ distinct from 0 and 1 in characteristic two or three, the graph contains a simple fourteen-cycle.",
+    "quote": "Suppose $q>2$. The following walk closes precisely in the two\nexceptional characteristics. Take $\\theta\\in\\F_q\\setminus\\{0,1\\}$\nand write $a=(\\theta-1)^2$ and $c=\\theta^2(\\theta-1)$.\nStarting at the zero line, take the abscissae and slope changes\n\\begin{equation}\\label{eq:exception}\n\\begin{aligned}\n (x_i)&=(0,1,0,\\theta,0,1,\\theta),\\\\\n (b_i)&=(a,c,-\\theta a,1,(\\theta-1)^3,-c,-1).\n\\end{aligned}\n\\end{equation}",
+    "dependencies": [],
+    "assumptions": [
+      "k is a field with 2 = 0 or 3 = 0 and θ ∈ k ∖ {0,1}."
+    ]
+  },
+  {
+    "key": "cycle14_free_of_small_card",
+    "declaration": "Heptagon.cycle14_free_of_small_card",
+    "statement": "The small exception in Theorem 2. TW(k) is fourteen-cycle-free when |k| ≤ 2.",
+    "quote": "Over $\\F_2$ two abscissae cannot alternate for\nseven steps around a cycle.",
+    "dependencies": [],
+    "assumptions": [
+      "k is a finite field."
+    ]
+  },
+  {
+    "key": "cycle14_iff_char",
+    "declaration": "Heptagon.cycle14_iff_char",
+    "statement": "Theorem 2. TW(q) contains a simple fourteen-cycle if and only if its characteristic is two or three and q > 2.",
+    "quote": "For a prime power $q$ of characteristic $p$, the graph $\\TW(q)$\ncontains a fourteen-cycle if and only if $p\\in\\{2,3\\}$ and $q>2$.",
+    "dependencies": [
+      "cycle14_free",
+      "cycle14_exceptional",
+      "cycle14_free_of_small_card"
+    ],
+    "assumptions": [
+      "q is the order of a finite field."
+    ]
+  },
+  {
+    "key": "cycle8_of_two",
+    "declaration": "Heptagon.cycle8_of_two",
+    "statement": "In characteristic two the graph contains a simple eight-cycle.",
+    "quote": "$q$. Over every field of characteristic two the four points\n$(0,0),(1,0),(0,1),(1,1)$ in this order lift to an eight-cycle,\nas we show in Section~\\ref{sec:small}.",
+    "dependencies": [],
+    "assumptions": [
+      "k is a field of characteristic two."
+    ],
+    "background": [
+      "LW"
+    ]
+  },
+  {
+    "key": "cycle12_of_odd",
+    "declaration": "Heptagon.cycle12_of_odd",
+    "statement": "Over every field of characteristic different from two the graph contains a simple twelve-cycle.",
+    "quote": "three conditions in Lemma~\\ref{lem:lift} disappear. In every\nother characteristic take the hexagon\n\\[\n               (0,0),(1,0),(0,1),(1,1),(0,-1),(1,2).\n\\]",
+    "dependencies": [],
+    "assumptions": [
+      "k is a field with 2 ≠ 0."
+    ]
+  },
+  {
+    "key": "tw_girth",
+    "declaration": "Heptagon.tw_girth",
+    "statement": "Theorem 3. The girth of TW(k) is eight in characteristic two and twelve otherwise. The Lean theorem applies also to infinite fields.",
+    "quote": "The girth of $\\TW(q)$ is twelve for odd $q$ and eight for even $q$.",
+    "dependencies": [
+      "cycle8_of_two",
+      "cycle12_of_odd"
+    ],
+    "assumptions": [
+      "k is a field."
+    ],
+    "background": [
+      "LSW",
+      "LW"
+    ]
+  },
+  {
+    "key": "hex_parallel_lines",
+    "declaration": "Heptagon.hex_parallel_lines",
+    "statement": "Lemma 11. If a proper hexagon satisfies A = B = E = 0 and 4CH − G² = 0, its even vertices lie on one line and its odd vertices on a distinct parallel line.",
+    "quote": "Let a proper hexagon over a field of characteristic different\nfrom two satisfy $A=B=E=0$ and $\\det\\mathcal Q=0$. The three\neven vertices lie on a line and the three odd vertices lie on a\ndistinct parallel line.",
+    "dependencies": [],
+    "assumptions": [
+      "The vertices lie in k² for a field k with 2 ≠ 0."
+    ]
+  },
+  {
+    "key": "tw_edge_transitive",
+    "declaration": "Heptagon.tw_edge_transitive",
+    "statement": "For any two incident point–line pairs of TW(k), there is an automorphism taking the first point to the second point and the first line to the second line.",
+    "quote": "This proves transitivity on\nedges.",
+    "dependencies": [],
+    "assumptions": [
+      "k is a field."
+    ],
+    "background": [
+      "TW"
+    ]
+  },
+  {
+    "key": "root_hex_equiv",
+    "declaration": "Heptagon.root_hex_equiv",
+    "statement": "Fixing the zero point and zero line as the first edge, rooted simple twelve-cycles are in bijection with rooted proper hexagons with nonvertical sides satisfying the active closing conditions.",
+    "quote": "A proper hexagon with no vertical side that passes the test of\nLemma~\\ref{lem:lift} lifts to a cycle, since $12$ is less than\ntwice the girth.",
+    "dependencies": [],
+    "assumptions": [
+      "k is a field."
+    ]
+  },
+  {
+    "key": "twelve_per_edge",
+    "declaration": "Heptagon.twelve_per_edge",
+    "statement": "Theorem 4, local count. Each edge belongs to (q−1)² times q²−7q+16 for p ≥ 5, 2q²−11q+18 for p = 3, or (q−2)(q³−7q²+36q−54) for p = 2, simple twelve-cycles. The two initial vertices of the injective cycle map are fixed in point–line order.",
+    "quote": "Let $q$ be a power of the prime $p$. Every edge of $\\TW(q)$ lies\non exactly $N_{12}(q)$ twelve-cycles, where\n\\[\n N_{12}(q)=(q-1)^2\n \\begin{cases}\n  q^2-7q+16 &\\text{if }p\\ge5,\\\\\n  2q^2-11q+18 &\\text{if }p=3,\\\\\n  (q-2)(q^3-7q^2+36q-54) &\\text{if }p=2.\n \\end{cases}\n\\]",
+    "dependencies": [
+      "root_hex_equiv",
+      "tw_edge_transitive",
+      "hex_parallel_lines"
+    ],
+    "assumptions": [
+      "q is the order of a finite field of characteristic p."
+    ]
+  },
+  {
+    "key": "twelve_double_count",
+    "declaration": "Heptagon.twelve_double_count",
+    "statement": "If the number N of rooted twelve-cycles is the same at every incident pair, then twelve times the number of distinct supports equals q⁹N. Supports are sets of undirected edges.",
+    "quote": "Dividing twelve times the cycle count by $q^9$ gives the\nnumber through each edge, completing Theorem~\\ref{thm:count}.",
+    "dependencies": [
+      "tw_edges"
+    ],
+    "assumptions": [
+      "q is the order of a finite field."
+    ]
+  },
+  {
+    "key": "twelve_total",
+    "declaration": "Heptagon.twelve_total",
+    "statement": "Theorem 4, global count. The number of twelve-cycle edge sets, counted once each up to rotation and reversal, satisfies 12 · count = q⁹ N₁₂(q), with N₁₂ given by the local formula.",
+    "quote": "The total number of twelve-cycles is $q^9N_{12}(q)/12$.",
+    "dependencies": [
+      "twelve_per_edge",
+      "twelve_double_count"
+    ],
+    "assumptions": [
+      "q is the order of a finite field."
+    ]
+  },
+  {
+    "key": "component_equiv",
+    "declaration": "Heptagon.component_equiv",
+    "statement": "The connected components are in bijection with the possible labels formed from the fixed coordinates and the extra small-field constraints. Lean constructs these labels directly on the six-coordinate fibre.",
+    "quote": "Each Wenger component thus gives exactly $q^{z_p}$ components\nupstairs, one for each choice of the fixed entries. Multiplying\nby the Wenger count proves the formula and the connectivity\ncriterion.",
+    "dependencies": [],
+    "assumptions": [
+      "q is the order of a finite field."
+    ],
+    "background": [
+      "LV"
+    ]
+  },
+  {
+    "key": "tw_components",
+    "declaration": "Heptagon.tw_components",
+    "statement": "Theorem 5. The number of connected components is q^(z_p + max(0,5−q)), where z_p equals 3 for p = 2, 1 for p = 3, and 0 for p ≥ 5.",
+    "quote": "Let $q$ be a power of the prime $p$ and let $z_p$ be the number\nof zero entries of $(2,2,6)$ in $\\F_q$. The number of connected\ncomponents of $\\TW(q)$ is\n\\[\n                        q^{z_p+\\max\\{0,5-q\\}}.\n\\]",
+    "dependencies": [
+      "component_equiv"
+    ],
+    "assumptions": [
+      "q is the order of a finite field of characteristic p."
+    ],
+    "background": [
+      "LV"
+    ]
+  },
+  {
+    "key": "tw_connected_iff",
+    "declaration": "Heptagon.tw_connected_iff",
+    "statement": "Theorem 5. The graph TW(q) is connected if and only if the characteristic is at least five.",
+    "quote": "In particular $\\TW(q)$ is connected exactly when $p\\ge5$.",
+    "dependencies": [
+      "tw_components"
+    ],
+    "assumptions": [
+      "q is the order of a finite field of characteristic p."
+    ]
+  },
+  {
+    "key": "tw_degree",
+    "declaration": "Heptagon.tw_degree",
+    "statement": "Each vertex in either part of TW(q) has exactly q neighbours.",
+    "quote": "For a fixed line, the abscissa $x$ determines the point.\nFor a fixed point, the slope $m$ determines the line. In\nparticular $\\TW(q)=\\TW(\\F_q)$ is $q$-regular. All graphs are",
+    "dependencies": [],
+    "assumptions": [
+      "q is the order of a finite field."
+    ],
+    "background": [
+      "TW"
+    ]
+  },
+  {
+    "key": "tw_vertices",
+    "declaration": "Heptagon.tw_vertices",
+    "statement": "TW(q) has exactly 2q⁸ vertices.",
+    "quote": "two classes of $q^8$ vertices",
+    "dependencies": [],
+    "assumptions": [
+      "q is the order of a finite field."
+    ],
+    "background": [
+      "TW"
+    ]
+  },
+  {
+    "key": "tw_edges",
+    "declaration": "Heptagon.tw_edges",
+    "statement": "TW(q) has exactly q⁹ undirected edges.",
+    "quote": "have two classes of $q^8$ vertices and $q^9$ edges.",
+    "dependencies": [],
+    "assumptions": [
+      "q is the order of a finite field."
+    ],
+    "background": [
+      "TW"
+    ]
+  },
+  {
+    "key": "tw_extremal",
+    "declaration": "Heptagon.tw_extremal",
+    "statement": "For every finite field of order q and characteristic at least five, ex(2q⁸,C₁₄) ≥ q⁹.",
+    "quote": "many $q$, Terlep and Williford obtained the lower bound\n\\[\n                 \\ex(n,C_{14})\\ge (n/2)^{9/8},\n                 \\qquad n=2q^8,\n\\]",
+    "dependencies": [
+      "cycle14_free",
+      "tw_vertices",
+      "tw_edges"
+    ],
+    "assumptions": [
+      "q is the order of a finite field of characteristic at least five."
+    ],
+    "background": [
+      "TW"
+    ]
+  },
+  {
+    "key": "incidence_heptagon",
+    "declaration": "Heptagon.incidence_heptagon",
+    "statement": "The projection of a cyclically nonbacktracking closed walk of length fourteen in TW(k) gives a proper heptagon with all six moments zero.",
+    "quote": "Section~\\ref{sec:mom}\nshows that returning to the starting point forces six sums over\nthe projected polygon to vanish when $2,3\\ne0$.",
+    "dependencies": [],
+    "assumptions": [
+      "k is a field in which 2 and 3 are nonzero."
+    ]
+  },
+  {
+    "key": "sixMoments_affine_iff",
+    "declaration": "Heptagon.sixMoments_affine_iff",
+    "statement": "For heptagons, simultaneous vanishing of the six unscaled moments is equivalent before and after an invertible affine change of coordinates.",
+    "quote": "Simultaneous vanishing of the six moments is preserved by affine\nmaps of the plane and by reversal of the polygon, over any field.",
+    "dependencies": [],
+    "assumptions": [
+      "The field is arbitrary and the linear part of the map has nonzero determinant."
+    ]
+  },
+  {
+    "key": "exists_normalized_heptagon",
+    "declaration": "Heptagon.exists_normalized_heptagon",
+    "statement": "A proper heptagon with six vanishing moments gives a proper one with the same vanishing and first three vertices (0,0), (1,0), (0,1).",
+    "quote": "Let a proper polygon with six or seven vertices have all six\nmoments zero. By an affine change of axes we may put\n\\begin{equation}\\label{eq:triangle}\n                P_0=(0,0),\\qquad P_1=(1,0),\\qquad P_2=(0,1).\n\\end{equation}",
+    "dependencies": [
+      "sixMoments_affine_iff"
+    ],
+    "assumptions": [
+      "The field is arbitrary."
+    ]
+  },
+  {
+    "key": "quotient_constant",
+    "declaration": "Heptagon.quotient_constant",
+    "statement": "For a normalized heptagon satisfying all six moment equations, the polynomial quotient after removing the factor T is the constant (1−u)(1−z)(1−d)(1−v). The identity holds at every T, including repeated abscissae.",
+    "quote": "Under \\eqref{eq:triangle}, if $A=B=C=0$, then $P(T)D(T)$ is\nzero for a hexagon and is $\\lambda T$ for a heptagon. In the\nheptagon case, writing $(x_3,x_4,x_5,x_6)=(u,z,d,v)$, one has\n\\[\n                      \\lambda=(1-u)(1-z)(1-d)(1-v).\n\\]",
+    "dependencies": [],
+    "assumptions": [
+      "The field is arbitrary."
+    ]
+  },
+  {
+    "key": "impossible_of_zero_scale",
+    "declaration": "Heptagon.impossible_of_zero_scale",
+    "statement": "A normalized heptagon with all six moments zero and the scale (1−u)(1−z)(1−d)(1−v) equal to zero cannot be proper.",
+    "quote": "Assume that the characteristic is different from two. Consider\nfirst a heptagon with $D=0$.",
+    "dependencies": [
+      "quotient_constant"
+    ],
+    "assumptions": [
+      "k is a field with 2 ≠ 0."
+    ]
+  },
+  {
+    "key": "impossible_of_nonzero_scale",
+    "declaration": "Heptagon.impossible_of_nonzero_scale",
+    "statement": "The nonzero scale case is also impossible for a normalized proper heptagon with six vanishing moments.",
+    "quote": "The two factors are precisely those in the expressions for $h$ and\n$1-u-r+uh$ above. This proves \\eqref{eq:final}. Its right hand side is nonzero by\n\\eqref{eq:turns}, contrary to $H=0$.\nThis completes the proof of Theorem~\\ref{thm:plane}.",
+    "dependencies": [
+      "quotient_constant"
+    ],
+    "assumptions": [
+      "k is a field with 2 ≠ 0."
+    ]
+  },
+  {
+    "key": "no_planar_heptagon",
+    "declaration": "Heptagon.no_planar_heptagon",
+    "statement": "Theorem 8. No ordered seven vertices in k² with every cyclic consecutive triple noncollinear can have A = B = E = C = G = H = 0. Vertical sides and repeated nonconsecutive vertices are allowed.",
+    "quote": "Over a field of characteristic different from two, no proper\nheptagon has all six moments equal to zero.",
+    "dependencies": [
+      "exists_normalized_heptagon",
+      "impossible_of_zero_scale",
+      "impossible_of_nonzero_scale"
+    ],
+    "assumptions": [
+      "k is any field of characteristic different from two."
+    ]
+  }
+]

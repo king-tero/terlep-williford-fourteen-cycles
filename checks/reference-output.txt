@@ -132,9 +132,12 @@ hex_family_moment_2 OK
 hex_family_moment_3 OK
 hex_family_moment_4 OK
 hex_family_moment_5 OK
+last_E_remainder OK
+last_H_remainder OK
+Shortest-cycle polygons: PASS
 
 == exceptional_cycles.py ==
-Endpoint coordinates, active subsystems and affine edge map over the integers: PASS
+Endpoint correction, displayed shear matrix and active subsystems: PASS
 Generic incidence inverses, line increments, and four-step obstruction: PASS
 Exceptional integer identities: 21 table entries, both terminal lines, and alternating walks PASS
 
@@ -295,6 +298,19 @@ Characteristic three, rank-one example and sum of counts: PASS
   ],
   "status": "PASS"
 }
+
+== wenger.py ==
+Wenger W4, nonbacktracking trace at length twelve, all field sizes: PASS
+
+== components.py ==
+q=2  rank over F_2=0  components=64
+q=3  rank over F_3=3  components=27
+q=4  rank over F_2=4  components=256
+q=5  rank over F_5=6  components=1
+q=7  rank over F_7=6  components=1
+q=8  rank over F_2=9  components=512
+q=9  rank over F_3=10  components=9
+q=16  rank over F_2=12  components=4096
 Negative cycle-count control: PASS (deliberate error rejected)
 Negative Python check under -O: PASS (deliberate error rejected)
 

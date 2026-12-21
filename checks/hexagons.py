@@ -51,6 +51,13 @@ def check_three():
     y = [0, 0, 1, 2, 2, 1]
     require([v % 3 for v in invariants(x, y)] == [0, 0, 0, 0, 0, 1], "sixth moment may survive")
     require(invariants([a + b for a, b in zip(x, y)], y)[2] % 3 == 1, "inadmissible change of axes")
+    from finite_geometry import Field, moments
+
+    f = Field(9)
+    for c in range(3, 9):
+        new_x = [f.add[a][f.mul[c][b]] for a, b in zip(x, y)]
+        require(all(new_x[i] != new_x[i - 1] for i in range(6)), "new vertical side")
+        require(moments(new_x, y, f)[2] == f.mul[c][c] != 0, "shear with nonzero second moment")
     q = sp.Symbol("q")
     rank_zero = (q - 1) + (q - 3) * (q - 5)
     rank_one = (q - 2) ** 2

@@ -1,4 +1,4 @@
 con-leche: stats: phases: parse 0.0s (index 0.0s), check 0.0s
-con-leche: stats: check pool: 0.034s wall, 64 workers, 1484 records, busy 0.680s (31.1%); tail 0.002s after the last start, 27 busy then, 0.023s worker-time in it (14.0%)
-con-leche: stats: peak RSS 0.16 GiB
+con-leche: stats: check pool: 0.065s wall, 4 workers, 1484 records, busy 0.258s (99.1%); tail 0.000s after the last start, 4 busy then, 0.000s worker-time in it (45.2%)
+con-leche: stats: peak RSS 0.04 GiB
 con-leche: invalid: type mismatch in theorem Heptagon.linear_r [at theorem Heptagon.linear_r, fold position 1483] (--verified) t=0.0s

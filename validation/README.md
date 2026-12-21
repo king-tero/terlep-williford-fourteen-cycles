@@ -1,6 +1,6 @@
 # Verification from source
 
-[Formal statements](report/statements.txt) · [Theorem list](targets.txt) · [Coverage](report/coverage.log) · [Build](report/build.log)
+[Claim map](claims.json) · [Formal statements](report/statements.txt) · [Theorem list](targets.txt) · [Coverage](report/coverage.log) · [Build](report/build.log)
 
 The formalization uses Lean 4.34.1 with Mathlib pinned by [lake-manifest.json](../lean/lake-manifest.json). The commands below start in the extracted directory containing `lean/` and `validation/`. Bash 4 or later, Git, Elan, GNU coreutils, Python 3, zstd, standard build tools and a stable Rust toolchain with Cargo are needed for the full procedure. First use requires a network connection for dependencies.
 
@@ -28,9 +28,9 @@ The scripts pin the revisions of [lean4export](https://github.com/leanprover/lea
 
 ## Recorded results
 
-The build log reports the final incremental build. Replaying the imported Mathlib environment in a [fresh kernel](report/leanchecker.log) can take considerably longer than building the project from its cached dependencies. The [printed statements](report/statements.txt) identify the mathematical scope of the proofs.
+The [build log](report/build.log) covers a fresh build of the project modules with cached Mathlib dependencies. Replaying the imported Mathlib environment in a [fresh kernel](report/leanchecker.log) can take considerably longer than building the project from its cached dependencies. The [printed statements](report/statements.txt) identify the mathematical scope of the proofs.
 
-The export contains the proof bodies of all 97 named targets and their dependencies. Its only axioms are `propext`, `Classical.choice` and `Quot.sound`. [Con-ron](report/con-ron.log) and [con-leche](report/con-leche.log) accepted 20,238 declarations each. The [direct check on compiled modules](report/olean.log) used the same roots. [Nanoda](report/nanoda.log) checked 21,437 declarations. The tools use different counting conventions. Con-ron is a Rust port of con-leche and shares part of its design. For context see the [Lean reference](https://lean-lang.org/doc/reference/latest/External-Kernels/).
+The export contains the proof bodies of all 210 named targets and their dependencies. Its only axioms are `propext`, `Classical.choice` and `Quot.sound`. [Con-ron](report/con-ron.log) and [con-leche](report/con-leche.log) accepted 23,472 declarations each. The [direct check on compiled modules](report/olean.log) used the same roots. [Nanoda](report/nanoda.log) checked 24,744 declarations. The tools use different counting conventions. Con-ron is a Rust port of con-leche and shares part of its design. For context see the [Lean reference](https://lean-lang.org/doc/reference/latest/External-Kernels/).
 
 For the negative controls, [negative.py](negative.py) replaces the proof term of `Heptagon.linear_r` with its type in a separate small export. All three accepted the unmodified control and rejected the change. See [con-ron](report/wrong-ron.log), [con-leche](report/wrong-leche.log) and [Nanoda](report/wrong-nano.log).
 

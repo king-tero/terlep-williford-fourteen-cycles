@@ -25,7 +25,7 @@ def line(p, m):
 
 
 def same(actual, expected, name):
-    require(all(s.expand(a - b) == 0 for a, b in zip(actual, expected)), name)
+    require(len(actual) == len(expected) and all(s.expand(a - b) == 0 for a, b in zip(actual, expected)), name)
 
 
 def psi(p):
@@ -54,6 +54,17 @@ def check_sides():
     def transformed(X, Y, U, V):
         return s.Matrix(side(X + a, Y + b + m * X, U + a, V + b + m * U))
 
+    order = [0, 1, 3, 2, 4, 5]
+    scale = s.diag(1, 1, 2, 1, 2, 6)
+    displayed = s.Matrix([
+        [1, 0, 0, 0, 0, 0],
+        [3*a, 1, 0, 0, 0, 0],
+        [6*b, 2*m, 1, 0, 0, 0],
+        [6*a**2, 4*a, 0, 1, 0, 0],
+        [24*a*b, 8*(b+a*m), 4*a, 4*m, 1, 0],
+        [36*b**2, 24*b*m, 12*b, 6*m**2, 3*m, 1]
+    ])
+
     # Evaluating at the origin gives the endpoint correction.
     mixed = transformed(x, y, u, v) - transformed(0, 0, u, v) + transformed(0, 0, x, y)
     basis = (x * v, x * x * v, x**3 * v, x * v * v, x * x * v * v, x * v**3)
@@ -67,7 +78,13 @@ def check_sides():
     require(M.is_lower and list(M.diagonal()) == [1] * 6, "unipotent affine action")
     for entry in M:
         s.Poly(entry, a, b, m, domain=s.ZZ)
-    print("Endpoint coordinates, active subsystems and affine edge map over the integers: PASS")
+    same(scale * M.extract(order, order), displayed * scale, "scaled matrix of Section 7.4")
+    require(displayed.det() == 1, "unit determinant")
+    for p, active in [(2, {0, 1, 3}), (3, {0, 1, 2, 3, 4})]:
+        for i in active:
+            for j in set(range(6)) - active:
+                require(s.Poly(displayed[i, j], a, b, m, modulus=p).is_zero, "inactive input")
+    print("Endpoint correction, displayed shear matrix and active subsystems: PASS")
 
 
 check_sides()

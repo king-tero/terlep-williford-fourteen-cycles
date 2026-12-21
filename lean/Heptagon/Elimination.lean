@@ -4,8 +4,8 @@ set_option autoImplicit false
 
 /-!
 Kernel-checked algebraic eliminations for the normalized heptagon moment equations.
-The main theorem covers Section 4; the two final theorems cover the algebraic
-normal forms of Section 3. Geometric normalization and the pole classification
+The nonzero-numerator case is in Section 5. The last two theorems handle the
+zero-numerator normal forms of Section 4. Normalization and pole classification
 are outside this file.
 -/
 
@@ -225,7 +225,7 @@ theorem normalized_heptagon_impossible (u z d v h r s t : F)
   · unfold momentH
     linear_combination hh
 
-/-- The normalized seven-point elimination holds in every characteristic other than two. -/
+/-- The normalized elimination in Section 5. The name is retained for compatibility with the first release. -/
 theorem section_four (u z d v h r s t : F)
     (hchar : ringChar F ≠ 2)
     (hn : d*v*z*(u-d)*(u-v)*(z-v)*(u-1)*(v-1)*(z-1)*(d-1) ≠ 0)

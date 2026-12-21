@@ -37,7 +37,8 @@ to a plane heptagon whose signed area and first and second moments
 all vanish. We prove that such a heptagon must have three consecutive
 collinear vertices, which incidence forbids. Over finite fields we
 determine exactly when a fourteen-cycle occurs, find the girth
-and count the twelve-cycles through each edge.
+and count the twelve-cycles through each edge. The same moments
+also determine the connected components.
 \end{abstract}
 
 \section{Introduction}
@@ -54,20 +55,26 @@ many $q$, Terlep and Williford obtained the lower bound
 where $\ex(n,C_{14})$ is the maximum number of edges in an
 $n$-vertex graph containing no fourteen-cycle.
 
-How can one see the missing cycle directly from the equations of
-the graph? As described by Lazebnik and Wang
-\cite[Section~4.7, pp.~22--23]{LW}, the original argument used
-a Gr\"obner basis computation over the algebraic numbers and
-then passed to finite fields. Lazebnik, Sun and Wang
-\cite[Problem~6]{LSW} asked for a computer-free proof for
-infinitely many $q$. The question appears again as
-Problem~24 of \cite{LW}. We give such a proof and identify the
-exceptional characteristics.
+Why is the fourteen-cycle missing? According to Lazebnik and
+Wang~\cite[Section~4.7, pp.~22--23]{LW}, the original proof used a
+Gr\"obner basis computation in Magma over the algebraic numbers,
+followed by a transfer to finite fields via the Lefschetz principle.
+Lazebnik, Sun and Wang~\cite[Section~5.4, p.~121, Problem~6]{LSW}
+asked for a direct argument.
+\begin{quote}
+“Provide a computer-free proof of the fact that $\TW(q)$ graphs
+contain no $14$-cycles for infinitely many $q$.”
+\end{quote}
+Lazebnik and Wang~\cite[Section~4.7, p.~23, Problem~24]{LW}
+ask the same question. In both formulations $q$ ranges over
+prime powers without a stated restriction on its characteristic.
+We give a proof for every characteristic other than two and three
+and determine what happens in those two characteristics.
 
 \subsection{The graph and the results}
 
 Let $k$ be a field. We use the seven equations in
-\cite[Section~4.7]{LW}. In the bipartite graph $\TW(k)$ the
+\cite[Section~4.7, p.~22]{LW}. In the bipartite graph $\TW(k)$ the
 points and the lines are two copies of $k^8$. A point
 $(x,y,a,b,c,d,e,f)$ is incident with a line
 $(m,L,M,N,J,K,R,T)$ precisely when
@@ -102,9 +109,13 @@ For a prime power $q$ of characteristic $p$, the graph $\TW(q)$
 contains a fourteen-cycle if and only if $p\in\{2,3\}$ and $q>2$.
 \end{theorem}
 
-The examples for $q=5,7$ in \cite[p.~23]{LW} suggest that the
-girth should be twelve. The statement there that shorter cycles
-are absent needs the qualification that $q$ is odd.
+Both surveys report twelve-cycles for $q=5,7$ and suggest girth
+twelve in general~\cite[p.~120]{LSW}, \cite[p.~23]{LW}.
+The latter states that “$\TW(q)$ also have no cycles of length less
+than $12$”, without restricting $q$. The assertion holds for odd
+$q$. Over every field of characteristic two the four points
+$(0,0),(1,0),(0,1),(1,1)$ in this order lift to an eight-cycle,
+as we show in Section~\ref{sec:small}.
 
 \begin{theorem}\label{thm:girth}
 The girth of $\TW(q)$ is twelve for odd $q$ and eight for even $q$.
@@ -127,6 +138,20 @@ on exactly $N_{12}(q)$ twelve-cycles, where
 The total number of twelve-cycles is $q^9N_{12}(q)/12$.
 \end{theorem}
 
+The last three closing conditions carry the coefficients $2,2,6$.
+Each vanishing coefficient leaves a polynomial coordinate constant
+along every walk. For $q<5$ there are further constraints.
+
+\begin{theorem}\label{thm:components}
+Let $q$ be a power of the prime $p$ and let $z_p$ be the number
+of zero entries of $(2,2,6)$ in $\F_q$. The number of connected
+components of $\TW(q)$ is
+\[
+                        q^{z_p+\max\{0,5-q\}}.
+\]
+In particular $\TW(q)$ is connected exactly when $p\ge5$.
+\end{theorem}
+
 \paragraph{Idea and plan of the proof.}
 The first two coordinates of a point give a vertex in the plane.
 The other six record what happens along a path. Section~\ref{sec:mom}
@@ -139,7 +164,9 @@ abscissae. Sections~\ref{sec:repeat} and~\ref{sec:generic} rule
 out the two possible types of heptagon.
 Section~\ref{sec:small} treats shorter walks and the exceptional
 characteristics. Section~\ref{sec:count} classifies and counts the
-hexagons that lift to twelve-cycles.
+hexagons that lift to twelve-cycles. In Section~\ref{sec:components}
+we use triangles to determine how far a walk can move while its
+projection returns to its starting point.
 
 \section{What the last six coordinates measure}\label{sec:mom}
 
@@ -227,7 +254,10 @@ maps of the plane and by reversal of the polygon, over any field.
 \end{lemma}
 
 \begin{proof}
-Reversal negates the sums. To handle affine maps it helps to
+A cyclic shift merely reindexes the sums. Reversal negates them
+and reverses the sign of each turn. A linear change of axes
+multiplies each turn by its determinant, so an invertible affine
+change preserves properness. To handle the moments it helps to
 encode the last five entries by a linear form $\ell$. Write
 $h_j(X,U)=\sum_{i=0}^j X^i U^{j-i}$, with $h_{-1}=0$. For
 $j=0,1,2$, form the sums
@@ -523,10 +553,17 @@ The useful combinations are
        e+v=-i(v-d+\sigma j)=v(v-1)\eta,\qquad
        g=e+(i+j)(e+v).
 \end{equation}
-For the first, use $\delta i=\tau(1-j)$ and
-$(v-d)\tau+zd=v(1-v)$ together with \eqref{eq:ratios}.
-For the second, expanding the difference and replacing
-$\delta i$ by $\tau(1-j)$ suffices.
+To check both cancellations, set $D=\delta i-\tau(1-j)$,
+which vanishes by \eqref{eq:ratios}. After replacing $d$ by $1-z$,
+the two remainders are
+\[
+ \begin{aligned}
+ e+v+i(v-d+\sigma j)&=(1+j)D,\\
+ g-e-(i+j)(e+v)&=-jD.
+ \end{aligned}
+\]
+Finally $i=\tau\eta$ and $\sigma\tau j=zd$ give
+$-i(v-d+\sigma j)=-\eta((v-d)\tau+zd)=v(v-1)\eta$.
 
 From $E=0$ and \eqref{eq:eg} we obtain
 \[
@@ -534,13 +571,18 @@ From $E=0$ and \eqref{eq:eg} we obtain
  1-u-r+uh=v(v-1)r^2(1-u\eta).
 \]
 In $H$ eliminate $h-\sigma r$ using $E=0$. Then
-\begin{align*}
- H&=h^2+r^2\big(-u+(r-1)e+r(i+j)(e+v)\big)\\
-  &=vr^2(v-1)(1+vr\eta)(1-u\eta).
-\end{align*}
-For the last line, replace $i+j$ by $1+(1-u-v)\eta$ and
-$vr$ by $1-u$. Comparing the three factorizations proves
-\eqref{eq:final}. Its right hand side is nonzero by
+\[
+ \frac{H}{r^2}=\left(\frac{h}{r}\right)^2-u+(r-1)e+r(i+j)(e+v).
+\]
+The right hand side is now quadratic in $\eta$. Substituting
+$e=v(v-1)\eta-v$ and $i+j=1+(1-u-v)\eta$ gives, since $vr=1-u$,
+\[
+ \frac{H}{r^2v(v-1)}
+ =1+(1-2u)\eta-u(1-u)\eta^2
+ =(1+vr\eta)(1-u\eta).
+\]
+The two factors are precisely those in the expressions for $h$ and
+$1-u-r+uh$ above. This proves \eqref{eq:final}. Its right hand side is nonzero by
 \eqref{eq:turns}, contrary to $H=0$.
 This completes the proof of Theorem~\ref{thm:plane}.
 
@@ -595,24 +637,25 @@ endpoints. It has length at least three, since an immediate
 reversal is forbidden. Thus any such closed walk shorter than
 twice the girth is a cycle.
 
-Starting at the zero line, alternate abscissae $0,1$ and increase
-the slope by one at every step. Substitution in \eqref{eq:inc}
-gives the lines
+We can now prove Theorem~\ref{thm:girth} by giving the shortest
+cycles explicitly. In characteristic two take the quadrilateral
 \[
-              (4,2,2,2,2,2,4,4),\qquad
-              (6,3,3,3,3,3,6,6)
+                       (0,0),(1,0),(0,1),(1,1).
 \]
-after four and six steps respectively. We obtain an eight-cycle
-in characteristic two and a twelve-cycle in characteristic three.
-Together with Lemma~\ref{lem:girth} this proves the girth
-assertion in these two characteristics.
-
-In fact $\TW(2)$ is a disjoint union of $64$ eight-cycles.
-From any line over $\F_2$ a step at $x$ has
-$\Delta K=x(m+L+M)+N$, $\Delta R=0$ and $\Delta T=R$ by
-\eqref{eq:inc}. Thus the same four alternating steps return every
-line to itself. Each component is a cycle since the graph is
-$2$-regular, and there are $2\cdot2^8$ vertices.
+The first three moments are zero in the field, and the other
+three conditions in Lemma~\ref{lem:lift} disappear. In every
+other characteristic take the hexagon
+\[
+               (0,0),(1,0),(0,1),(1,1),(0,-1),(1,2).
+\]
+Its six moments vanish by substitution. In either polygon the
+abscissae alternate and successive vertices in each column have
+distinct ordinates. Thus the polygon is proper with no vertical
+side. Its lift is a cycle by Lemma~\ref{lem:girth} and the
+preceding observation. This proves Theorem~\ref{thm:girth}.
+For $q=2$ every vertex has degree two and every edge lies on an
+eight-cycle by the transitivity proved in Section~\ref{sec:action}.
+The $2\cdot2^8$ vertices therefore form $64$ disjoint eight-cycles.
 
 \subsection{A family of fourteen-cycles}
 
@@ -747,8 +790,10 @@ shows that no value can occur just once. Thus all three $b_i$
 are equal, and properness makes their common value nonzero.
 \end{proof}
 
-\subsection{Counting in odd characteristic}
+\subsection{Counting in odd characteristic}\label{sec:odd}
 
+We first normalize the polygon to classify its shape. In rank
+one we will have to recover which original axes permit a lift.
 Write $O=P_0$, $U=P_1-P_0$ and $V=P_2-P_0$. In the affine
 coordinates with origin $O$ and basis $U,V$, the lemma gives
 \begin{equation}\label{eq:columns}
@@ -799,8 +844,7 @@ $-1$, where $S_h=\{0,1\}$. Hence the sum is
                q^2-7q+14 &\text{if }p=3 .
              \end{cases}
 \]
-For $p\ge5$ this gives a twelve-cycle in every case, completing
-the proof of Theorem~\ref{thm:girth}.
+
 
 \paragraph{Rank one.}
 This case occurs only for $p=3$. The kernel of $\mathcal Q$
@@ -815,26 +859,49 @@ the lower moments vanish and the original abscissa lies in the
 kernel. There are $q(q-1)^2$ choices of basis and $q-2$ choices
 each of $h$ and $r$. This adds $(q-2)^2$ to the sum for $p=3$.
 
+The kernel condition in rank one explains why we cannot use
+arbitrary changes of axes to count lifts in characteristic three.
+For instance, take $y=(0,0,1,2,2,1)$ in \eqref{eq:columns}. The
+first five moments vanish and $H=1$. Over $\F_9$, choose
+$c\notin\F_3$. Replacing $x$ by $x+cy$ leaves every side
+nonvertical, since the old abscissa changes by $\pm1$ along each
+side and all ordinates lie in $\F_3$. Yet the new value of $C$ is
+$C+cG+c^2H=c^2\ne0$, so this hexagon no longer lifts.
+
 Each choice of basis and parameters admits $q^2$ origins and
 $q^6$ initial points above each origin. This counts a cycle
 twelve times, once for each of its six starting points and each
 direction. We have proved the total in Theorem~\ref{thm:count}
 for odd $q$.
 
-\subsection{Counting in even characteristic}
+\subsection{Twelve-cycles in the Wenger graph}\label{sec:wenger}
 
-When $p=2$, the last three entries of $\Psi$ reduce to
-$d$, $dx+e$ and $dy+f$. They are constant on each line by
-\eqref{eq:difference}. Giving a line their common values
-partitions $\TW(q)$ into $q^3$ disjoint copies of the
-Wenger graph $W_4(q)$ in the coordinates of
-\cite[Section~4.4.1]{LW}. Indeed the first four equations in
-\eqref{eq:inc} define that graph. For a given triple of values,
-a point of $W_4(q)$ has a unique lift by triangularity. A line
-also has a unique lift, determined by its point at $x=0$ and its
-slope. All lifted points on it have the prescribed triple.
+The first four equations of \eqref{eq:inc} define the Wenger graph
+$W_4(q)$ on two copies of $\F_q^5$, in the convention of
+\cite[Section~4.4.1]{LW}. Forgetting the last three coordinates
+gives a $q^3$-sheeted covering of $W_4(q)$ in every characteristic.
+Indeed, the slope parametrizes the neighbors of a point and the
+abscissa parametrizes the neighbors of a line, both before and
+after projection.
 
-Fix an edge and traverse it from point to line. Let $x_i$ be the
+When $p=2$, the last three entries of $\Psi$ are $d$, $dx+e$ and
+$dy+f$. They are constant along each line by \eqref{eq:difference}.
+Fixing their three values selects one lift of every point of
+$W_4(q)$ by triangularity. It selects one lift of every line as
+well, since its slope and its point at $x=0$ determine it.
+Thus $\TW(q)$ splits into $q^3$ disjoint copies of $W_4(q)$.
+The copies themselves need not be connected.
+
+There is an important distinction between the lengths eight and
+twelve. Yang, Sun and Zhang~\cite[Theorem~1(3)]{YSZ} show that
+$W_4(q)$ has girth eight and that each edge lies on $(q-1)^3$
+eight-cycles. For twelve-cycles, existence in odd characteristic
+is among the results of Wang, Lazebnik and Thomason~\cite[Theorem~1]{WLT}.
+We give an elementary count through a fixed edge in every
+characteristic. This settles the remaining case of
+Theorem~\ref{thm:count} and gives a comparison for odd $q$.
+
+Fix an edge of $W_4(q)$ and traverse it from point to line. Let $x_i$ be the
 successive abscissae and let $b_i$ be the changes of slope at
 these points, with $0\le i<6$. The initial $x_0$ and the first
 outgoing slope are fixed. A twelve-cycle amounts to a choice of
@@ -846,15 +913,16 @@ distinct and
 \]
 Indeed, these equations are necessary and sufficient for the
 first five line coordinates to return to their initial values
-by \eqref{eq:diff}. The lift just described gives closure in
-$\TW(q)$. To reconstruct the walk, take the steps at
+by \eqref{eq:diff}. To reconstruct the walk, take the steps at
 $x_1,\ldots,x_5,x_0$ in that order. It is simple since $12<16$.
 The prescribed first edge fixes the direction, so there is no
 factor of two.
 
 With at most five different abscissae, the changes must sum to
 zero separately at each value by the Vandermonde argument of
-Lemma~\ref{lem:girth}. There are three possibilities.
+Lemma~\ref{lem:girth}. Each value must occur at least twice, and
+adjacent values differ. This leaves exactly two or three distinct
+values in this case.
 \begin{itemize}
 \item With two values they alternate. There are $q-1$ choices for
 the second value. Each triple of nonzero changes with sum zero
@@ -867,19 +935,42 @@ zero and the next value one just for this list, the words are
 \]
 Either of the other values can play the role of one. Each word
 admits $(q-1)^3$ choices of changes.
-\item With six values the other abscissae can be chosen in
+\end{itemize}
+It remains to count the words with six distinct values.
+The other abscissae can now be chosen in
 $(q-1)(q-2)(q-3)(q-4)(q-5)$ ways. The coefficient matrix has a
 one-dimensional kernel. Each nonzero vector in it has full
-support, since any five columns are independent.
-\end{itemize}
-Thus the count through an edge is
+support, since any five columns are independent. This gives
+$q-1$ choices of changes per word.
+
+Adding the three contributions gives the number through an edge of
+$W_4(q)$,
 \[
- (q-1)^3(q-2)^2+4(q-1)^4(q-2)
-                +(q-1)^2(q-2)(q-3)(q-4)(q-5).
+ \begin{aligned}
+ L(q)&=(q-1)^3(q-2)^2+4(q-1)^4(q-2)\\
+     &\hspace{1em}+(q-1)^2(q-2)(q-3)(q-4)(q-5)\\
+     &=(q-1)^2(q-2)(q^3-7q^2+36q-54).
+ \end{aligned}
 \]
 This is the last expression in Theorem~\ref{thm:count}.
 
-\subsection{Why the count is uniform}
+The polynomial $L(q)$ can also be recovered from the known
+spectrum of $W_4(q)$~\cite[Theorem~2.1 and Proposition~2.4]{CLL}.
+Indeed, for the matrix $B$ of nonbacktracking steps on directed
+edges, the Ihara--Bass determinant formula~\cite{Bass} gives
+\[
+ \operatorname{tr} B^{12}
+   =2(q^6-2q^5)+\sum_{\lambda} S_{12}(\lambda),
+ \quad S_0=2,\quad S_1=\lambda,\quad
+ S_j=\lambda S_{j-1}-(q-1)S_{j-2},
+\]
+where the adjacency eigenvalues are counted with multiplicities.
+The trace is $2q^6 L(q)$ since the girth is eight. The accompanying
+scripts check the spectral substitution. In odd characteristic
+Section~\ref{sec:odd} classifies the hexagons whose lifts close. We next
+compare that count with $L(q)$ at each edge.
+
+\subsection{Why the count is uniform}\label{sec:action}
 
 In odd characteristic we counted all twelve-cycles together.
 It remains to prove that each edge occurs equally often.
@@ -887,34 +978,52 @@ Terlep and Williford~\cite{TW} report transitivity on three-edge
 paths. Here is a direct proof of edge transitivity in our
 coordinates, valid also in the exceptional characteristics.
 
-Write a point as $(P,Z)$, where $P=(x,y)$ and $Z$ is obtained
-from $\Psi$ by dividing each entry by its multiplier in
-\eqref{eq:difference} whenever this multiplier is nonzero.
-An entry with zero multiplier is left unchanged. Then the
-increment of $Z$ on a side is $\ms_*(P,Q)$, obtained from
-$\ms(P,Q)$ by replacing the inactive entries by zeros.
-Consider the plane map
+Write a point as $(P,Z)$ with $P=(x,y)$. For the next calculation
+put the entries of $\Psi$ in the order $A,B,E,C,G,H$ to form $Z$.
+Write $\Omega(P,Q)$ for the increment of $Z$ in
+\eqref{eq:difference}, in the same order. Thus the multipliers
+of the corresponding entries of $\ms$ are now $1,1,2,1,2,6$.
+Keeping these factors lets us work over every field.
+
+We want to lift the shear and translation
+$\gamma(x,y)=(x+a,y+b+\mu x)$. First consider a closed polygon.
+Translation by $(a,b)$, with $r=\ell(a,b)$, sends the sums of
+Lemma~\ref{lem:affine} to
 \[
-               \gamma(x,y)=(x+a,y+b+\mu x).
+     \Mom_0,\qquad \Mom_1+3r\Mom_0,\qquad
+     \Mom_2+4r\Mom_1+6r^2\Mom_0.
 \]
-The proof of Lemma~\ref{lem:affine}, before summing over the
-sides, gives
+These coefficients include the change in $W$. For example,
+translating the arguments of $h_1$ gives $2r\Mom_0$ and the
+telescoping identity there contributes a further $r\Mom_0$.
+First substituting $y+\mu x$ for $y$, then applying the translation
+rule, gives
+\[
+ \sum_{PQ}\Omega(\gamma P,\gamma Q)=M_\gamma\sum_{PQ}\Omega(P,Q),
+ \qquad
+ M_\gamma=
+ \begin{pmatrix}
+ 1&0&0&0&0&0\\
+ 3a&1&0&0&0&0\\
+ 6b&2\mu&1&0&0&0\\
+ 6a^2&4a&0&1&0&0\\
+ 24ab&8(b+a\mu)&4a&4\mu&1&0\\
+ 36b^2&24b\mu&12b&6\mu^2&3\mu&1
+ \end{pmatrix}.
+\]
+The matrix is triangular with diagonal one. In characteristic
+three the first five entries transform among themselves.
+In characteristic two the same is true of entries $1,2,4$.
+
+To pass from sums to one side, apply the identity to the oriented
+triangle $(0,P,Q)$. The two sides through $0$ contribute zero
+before transformation. With $B_\gamma(P)=\Omega(\gamma 0,\gamma P)$
+and $\Omega(Q,P)=-\Omega(P,Q)$, this gives
 \begin{equation}\label{eq:liftidentity}
-      \ms_*(\gamma P,\gamma Q)
-       = M_\gamma\ms_*(P,Q)+B_\gamma(Q)-B_\gamma(P)
+ \Omega(\gamma P,\gamma Q)=M_\gamma\Omega(P,Q)
+                              +B_\gamma(Q)-B_\gamma(P).
 \end{equation}
-for a constant invertible matrix $M_\gamma$ and a vector of
-polynomials $B_\gamma$. To see this, retain the telescoping
-terms as endpoint differences and collect the remaining
-coefficients in $M_\gamma$. The shear replaces $y$ by $y+\mu x$.
-In the order $A,B,E,C,G,H$ this gives a lower triangular matrix
-with diagonal one. A translation contributes only lower orders
-and endpoint differences. In characteristic three, none of the
-first five entries needs $H$. In characteristic two the active
-entries $A,B,C$ involve only the linear form $x$ in the proof of
-Lemma~\ref{lem:affine} and also transform among themselves.
-For the inactive entries take the corresponding rows of the
-identity in $M_\gamma$ and zeros in $B_\gamma$.
+This polynomial identity also holds for a degenerate triangle.
 
 For any constant vector $w\in k^6$ the point map
 \[
@@ -936,36 +1045,152 @@ prescribe its last six coordinates. This proves transitivity on
 edges. Dividing twelve times the cycle count by $q^9$ gives the
 number through each edge, completing Theorem~\ref{thm:count}.
 
+This also measures the effect of the last three equations of
+\eqref{eq:inc}. A twelve-cycle of $W_4(q)$ lifts from a given
+edge precisely when its remaining three increments sum to zero.
+The test is independent of the chosen lift. Conversely, a
+twelve-cycle upstairs projects to a cyclically nonbacktracking
+walk in $W_4(q)$, hence to a cycle since $12<16$. For $q>2$
+the proportion of twelve-cycles through a given edge of $W_4(q)$
+that lift to twelve-cycles is therefore $N_{12}(q)/L(q)$.
+It is one for even $q$, asymptotic to $2/q^2$ in characteristic
+three and asymptotic to $1/q^2$ in characteristics at least five.
+
+\section{Which vertices are connected?}\label{sec:components}
+
+To count components, we can forget the requirement that a walk
+be simple. We first determine how far a walk can move in the
+Wenger graph. We then show how to change the three remaining
+coordinates while returning to the same Wenger vertex.
+
+\begin{proof}[Proof of Theorem~\ref{thm:components}]
+By Lazebnik and Viglione~\cite[Theorem~1(3)]{LV}, the number of
+components of $W_4(q)$ is $q^{\max\{0,5-q\}}$. Here is a short
+way to see the count in the present coordinates. A step between
+lines adds an arbitrary multiple of $(1,x,x^2,x^3,x^4)$ by
+\eqref{eq:diff}. We may choose $x$ afresh at every step.
+Consequently the reachable lines form a coset of the span of
+these vectors. Its dimension is $\min(q,5)$ by Vandermonde.
+Every point is on a line.
+
+Fix a component of $W_4(q)$ and one point in it. By the edge
+transitivity just proved we may work over the zero point of
+$W_4(q)$. Indeed the formulas of Section~\ref{sec:action}
+induce a map on $W_4(q)$, since the increments for $A,B,C$ and
+the transformed coordinates in these three positions use only
+the first five point coordinates. The induced point map is
+triangular and invertible, and the slope changes by a constant,
+so the induced map on lines is also bijective. Each component
+upstairs meets
+the fibre over our point by path lifting.
+
+The last three entries of $\Psi$ identify this fibre with
+$\F_q^3$. Each entry whose multiplier in \eqref{eq:difference}
+is zero is fixed along every walk. We claim that the other
+entries can be varied independently. This is immediate in
+characteristic two, where all three entries are fixed.
+
+Suppose now that $p$ is odd. Traverse the plane triangle
+\[
+             (0,0),\quad (x,0),\quad (-x,t),\quad (0,0),
+             \qquad x\ne0 .
+\]
+Its sides are nonvertical. A lift need not close, but its endpoint
+differs from the starting point in the six $\Psi$-coordinates by
+\[
+             T_x(t)=(xt,0,x^3t,2xt^2,-2x^2t^2,6xt^3).
+\]
+These displacements add under concatenation, since they do not
+depend on the initial fibre coordinates. Reversal gives negatives.
+The sum $T_x(1)+T_x(-1)$ has first three entries zero and last
+three entries $(4x,-4x^2,0)$. Thus the walk returns to the same
+Wenger point. Combining the sums for $x$ and $-x$ gives
+\[
+                  (8x,0,0),\qquad (0,-8x^2,0).
+\]
+These generate both coordinate axes additively. For the second,
+use $(x+1)^2-(x-1)^2=4x$, allowing the zero displacement.
+Finally
+\[
+ T_x(2)-3T_x(1)-T_x(-1)=(0,0,0,0,0,36x)
+\]
+supplies the last axis when $p\ge5$. The claim follows.
+
+Each Wenger component thus gives exactly $q^{z_p}$ components
+upstairs, one for each choice of the fixed entries. Multiplying
+by the Wenger count proves the formula and the connectivity
+criterion.
+\end{proof}
+
+For example, the fields of orders $2,3,4$ give $64,27,256$
+components respectively. In the last case the $4^3$ copies of
+$W_4(4)$ each have four components.
+
 \section*{Verification and disclosure}
 
-The proofs above require no computer calculation. The accompanying
-Lean formalization proves the planar obstruction, the exclusion of
-cyclically nonbacktracking walks in Theorem~\ref{thm:main} and the
-finite-field classification in Theorem~\ref{thm:iff}. It uses the
-seven incidence equations and the usual cycle graph on fourteen
-vertices. The girth and enumeration results are proved in
-Sections~\ref{sec:small} and~\ref{sec:count}. Separate scripts
-check the polynomial identities and enumerate short cycles through
-a fixed edge in small fields, including $\F_4,\F_8$ and $\F_9$.
+The arguments above require no computer calculation. The
+\href{https://github.com/king-tero/terlep-williford-fourteen-cycles}{accompanying project}
+uses Lean 4.34.1 and Mathlib. It proves the planar obstruction,
+Theorems~\ref{thm:main}--\ref{thm:components} and edge transitivity
+from the seven equations. In the enumeration, a cycle through a fixed
+edge is an injective map of the twelve-cycle with its first two
+vertices prescribed. Unrooted cycles are counted as distinct sets
+of edges. For connectivity, the formal proof calculates the
+reachable changes of all six coordinates directly, including the
+small fields, so it needs no external result on Wenger graphs.
+
+The repository pairs statements with their Lean declarations.
+The literature comparisons and the spectral check for $W_4(q)$
+are separate from the formal proofs. Scripts also verify polynomial
+identities and enumerate cycles from the incidence equations over
+small fields, including $\F_4,\F_8$ and $\F_9$.
 
 \medskip
 \noindent The author used AI in the research, Lean formalization, verification and writing of this work.
 
 \begin{thebibliography}{9}
 
+\bibitem{Bass}
+H.~Bass, \doi{10.1142/S0129167X92000357}{The Ihara--Selberg zeta function
+of a tree lattice}, \emph{Int. J. Math.} \textbf{3} (1992), 717--797.
+
+\bibitem{CLL}
+S.~M. Cioab\u{a}, F.~Lazebnik and W.~Li,
+\doi{10.1016/j.jctb.2014.02.008}{On the spectrum of Wenger graphs},
+\emph{J. Combin. Theory Ser. B} \textbf{107} (2014), 132--139.
+
 \bibitem{LSW}
 F.~Lazebnik, S.~Sun and Y.~Wang,
 \href{https://bpb-us-w2.wpmucdn.com/sites.udel.edu/dist/3/7714/files/2022/03/Lazebnik_Sun_Wang_12_2016.pdf}{Some families of graphs,
 hypergraphs and digraphs defined by systems of equations: a survey},
 \emph{Lect. Notes Semin. Interdiscip. Mat.} \textbf{14} (2017), 105--142.
+See \href{https://bpb-us-w2.wpmucdn.com/sites.udel.edu/dist/3/7714/files/2022/03/Lazebnik_Sun_Wang_12_2016.pdf\#page=16}{p.~120}
+and \href{https://bpb-us-w2.wpmucdn.com/sites.udel.edu/dist/3/7714/files/2022/03/Lazebnik_Sun_Wang_12_2016.pdf\#page=17}{Problem~6, p.~121}.
+
+\bibitem{LV}
+F.~Lazebnik and R.~Viglione,
+\doi{10.1002/jgt.10064}{An infinite series of regular edge- but not vertex-transitive graphs},
+\emph{J. Graph Theory} \textbf{41} (2002), 249--258.
 
 \bibitem{LW}
 F.~Lazebnik and Y.~Wang, \doi{10.37236/14054}{Some families of graphs,
 hypergraphs and digraphs defined by triangular systems of polynomial
 equations}, \emph{Electron. J. Combin.} (2026), Dynamic Survey~28.
+See \href{https://www.combinatorics.org/ojs/index.php/eljc/article/download/ds28/pdf/\#page=23}{p.~23, Problem~24}
+in the published version of 13 February 2026.
 
 \bibitem{TW}
 T.~A. Terlep and J.~Williford, \doi{10.1137/11085298X}{Graphs from generalized
 Kac--Moody algebras}, \emph{SIAM J. Discrete Math.} \textbf{26} (2012), 1112--1120.
+
+\bibitem{WLT}
+Y.~Wang, F.~Lazebnik and A.~Thomason,
+\doi{10.1007/s10255-020-0927-2}{On some cycles in Wenger graphs},
+\emph{Acta Math. Appl. Sin. Engl. Ser.} \textbf{36} (2020), 492--502.
+
+\bibitem{YSZ}
+F.~Yang, Q.~Sun and C.~Zhang,
+\doi{10.48550/arXiv.2311.04401}{The edge-girth-regularity of Wenger graphs},
+preprint, 8 November 2023, \href{https://arxiv.org/abs/2311.04401v1}{\mbox{arXiv:2311.04401v1}}.
 \end{thebibliography}
 \end{document}

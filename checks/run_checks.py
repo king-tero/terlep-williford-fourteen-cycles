@@ -53,6 +53,8 @@ def main():
             "heptagon_chart.py",
             "hexagons.py",
             "finite_geometry.py",
+            "wenger.py",
+            "components.py",
         ]:
             run(script, [sys.executable, "-O", script])
         run(
