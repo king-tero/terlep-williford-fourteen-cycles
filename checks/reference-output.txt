@@ -1,0 +1,301 @@
+
+== C++17 build ==
+
+== Finite fields and direct incidence enumeration ==
+q=2 characteristic=2 field_axioms_and_incidence=PASS
+q=2 verified_simple_C14_witnesses=0
+q=2 full_graph_components=64 component_type=C8 status=PASS
+q=2 length=4 cycles_through_zero_edge=0
+q=2 length=6 cycles_through_zero_edge=0
+q=2 length=8 cycles_through_zero_edge=1
+q=2 length=10 cycles_through_zero_edge=0
+q=2 length=12 cycles_through_zero_edge=0
+q=2 length=14 cycles_through_zero_edge=0
+q=2 girth_at_zero_edge=8 status=PASS
+q=3 characteristic=3 field_axioms_and_incidence=PASS
+q=3 verified_simple_C14_witnesses=1
+q=3 length=4 cycles_through_zero_edge=0
+q=3 length=6 cycles_through_zero_edge=0
+q=3 length=8 cycles_through_zero_edge=0
+q=3 length=10 cycles_through_zero_edge=0
+q=3 length=12 cycles_through_zero_edge=12
+q=3 length=14 cycles_through_zero_edge=28
+q=3 girth_at_zero_edge=12 status=PASS
+q=4 characteristic=2 field_axioms_and_incidence=PASS
+q=4 verified_simple_C14_witnesses=2
+q=4 length=4 cycles_through_zero_edge=0
+q=4 length=6 cycles_through_zero_edge=0
+q=4 length=8 cycles_through_zero_edge=27
+q=4 length=10 cycles_through_zero_edge=0
+q=4 length=12 cycles_through_zero_edge=756
+q=4 length=14 cycles_through_zero_edge=4536
+q=4 girth_at_zero_edge=8 status=PASS
+q=5 characteristic=5 field_axioms_and_incidence=PASS
+q=5 length=4 cycles_through_zero_edge=0
+q=5 length=6 cycles_through_zero_edge=0
+q=5 length=8 cycles_through_zero_edge=0
+q=5 length=10 cycles_through_zero_edge=0
+q=5 length=12 cycles_through_zero_edge=96
+q=5 length=14 cycles_through_zero_edge=0
+q=5 girth_at_zero_edge=12 status=PASS
+q=7 characteristic=7 field_axioms_and_incidence=PASS
+q=7 length=4 cycles_through_zero_edge=0
+q=7 length=6 cycles_through_zero_edge=0
+q=7 length=8 cycles_through_zero_edge=0
+q=7 length=10 cycles_through_zero_edge=0
+q=7 length=12 cycles_through_zero_edge=576
+q=7 length=14 cycles_through_zero_edge=0
+q=7 girth_at_zero_edge=12 status=PASS
+q=8 characteristic=2 field_axioms_and_incidence=PASS
+q=8 verified_simple_C14_witnesses=6
+q=8 length=4 cycles_through_zero_edge=0
+q=8 length=6 cycles_through_zero_edge=0
+q=8 length=8 cycles_through_zero_edge=343
+q=8 length=10 cycles_through_zero_edge=0
+q=8 length=12 cycles_through_zero_edge=87612
+q=8 length=14 cycles_through_zero_edge=2762424
+q=8 girth_at_zero_edge=8 status=PASS
+q=9 characteristic=3 field_axioms_and_incidence=PASS
+q=9 verified_simple_C14_witnesses=7
+q=9 length=4 cycles_through_zero_edge=0
+q=9 length=6 cycles_through_zero_edge=0
+q=9 length=8 cycles_through_zero_edge=0
+q=9 length=10 cycles_through_zero_edge=0
+q=9 length=12 cycles_through_zero_edge=5184
+q=9 length=14 cycles_through_zero_edge=92736 endpoint_pairs=129024 removed=36288
+q=9 girth_at_zero_edge=12 status=PASS
+q=11 characteristic=11 field_axioms_and_incidence=PASS
+q=11 length=4 cycles_through_zero_edge=0
+q=11 length=6 cycles_through_zero_edge=0
+q=11 length=8 cycles_through_zero_edge=0
+q=11 length=10 cycles_through_zero_edge=0
+q=11 length=12 cycles_through_zero_edge=6000
+q=11 length=14 cycles_through_zero_edge=0 endpoint_pairs=54000 removed=54000
+q=11 girth_at_zero_edge=12 status=PASS
+q=13 characteristic=13 field_axioms_and_incidence=PASS
+q=13 length=4 cycles_through_zero_edge=0
+q=13 length=6 cycles_through_zero_edge=0
+q=13 length=8 cycles_through_zero_edge=0
+q=13 length=10 cycles_through_zero_edge=0
+q=13 length=12 cycles_through_zero_edge=13536
+q=13 length=14 cycles_through_zero_edge=0 endpoint_pairs=148896 removed=148896
+q=13 girth_at_zero_edge=12 status=PASS
+q=25 characteristic=5 field_axioms_and_incidence=PASS
+All requested checks passed.
+
+== symbolic_identities.py ==
+word_orbits [(0, 1, 0, 1, 2, 0, 2), (0, 1, 0, 2, 0, 1, 2)]
+supplied_word_types_cover_both_orbits
+zero_pole_eliminations PASS
+linear_det OK
+A OK
+B OK
+C OK
+2J OK
+DJ_coeff_0 OK
+DJ_coeff_1 OK
+DJ_coeff_2 OK
+LDJ_after_LPT OK
+rel1 OK
+rel2 OK
+rel3 OK
+identity6 OK
+i_PN OK
+LPj OK
+i+j OK
+second_E OK
+second_H OK
+e+v_part1 OK
+e+v_part2 OK
+g_relation OK
+h_from_E OK
+R0 OK
+H_middle OK
+H_final OK
+Rational-substitution denominator audit: PASS
+segment_moment_0 OK
+segment_moment_1 OK
+segment_moment_2 OK
+segment_moment_3 OK
+segment_moment_4 OK
+segment_moment_5 OK
+rational_telescoping OK
+hex_alternating_linear_0 OK
+hex_alternating_linear_1 OK
+hex_alternating_linear_2 OK
+hex_alternating_E OK
+hex_alternating_G OK
+hex_alternating_H OK
+hex_family_moment_0 OK
+hex_family_moment_1 OK
+hex_family_moment_2 OK
+hex_family_moment_3 OK
+hex_family_moment_4 OK
+hex_family_moment_5 OK
+
+== exceptional_cycles.py ==
+Endpoint coordinates, active subsystems and affine edge map over the integers: PASS
+Generic incidence inverses, line increments, and four-step obstruction: PASS
+Exceptional integer identities: 21 table entries, both terminal lines, and alternating walks PASS
+
+== heptagon_chart.py ==
+[
+  {
+    "q": 5,
+    "charts_with_ABC_E_zero_and_two_required_corners_nondegenerate": 24,
+    "also_G_zero": 4,
+    "also_H_zero": 0
+  },
+  {
+    "q": 7,
+    "charts_with_ABC_E_zero_and_two_required_corners_nondegenerate": 280,
+    "also_G_zero": 48,
+    "also_H_zero": 0
+  },
+  {
+    "q": 11,
+    "charts_with_ABC_E_zero_and_two_required_corners_nondegenerate": 4176,
+    "also_G_zero": 448,
+    "also_H_zero": 0
+  }
+]
+
+== hexagons.py ==
+Three lower moments, rank matrix and determinant: PASS
+Even characteristic, cyclic words and sum of counts: PASS
+Characteristic three, rank-one example and sum of counts: PASS
+
+== finite_geometry.py ==
+{
+  "word_classes": {
+    "heptagon_orbits": [
+      [
+        0,
+        1,
+        0,
+        1,
+        2,
+        0,
+        2
+      ],
+      [
+        0,
+        1,
+        0,
+        2,
+        0,
+        1,
+        2
+      ]
+    ],
+    "normalized_hexagon_words": [
+      [
+        0,
+        1,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        1,
+        0,
+        1
+      ],
+      [
+        0,
+        1,
+        0,
+        2,
+        1,
+        2
+      ]
+    ],
+    "nonzero_pole_patterns_checked": 1296,
+    "admissible_nonzero_pole_patterns": 204
+  },
+  "normalized_polygons": [
+    {
+      "q": 5,
+      "vertices": 6,
+      "all_normalized_tuples": 15625,
+      "nondegenerate_zero_moment_solutions": 3
+    },
+    {
+      "q": 7,
+      "vertices": 6,
+      "all_normalized_tuples": 117649,
+      "nondegenerate_zero_moment_solutions": 5
+    },
+    {
+      "q": 5,
+      "vertices": 7,
+      "all_normalized_tuples": 390625,
+      "nondegenerate_zero_moment_solutions": 0
+    },
+    {
+      "q": 7,
+      "vertices": 7,
+      "all_normalized_tuples": 5764801,
+      "nondegenerate_zero_moment_solutions": 0
+    }
+  ],
+  "basis_counts": [
+    {
+      "q": 3,
+      "rank_zero_bases_and_parameters": 24,
+      "rank_one_bases_and_parameters": 12,
+      "total_twelve_cycle_formula": 19683,
+      "exceptional_parameters": 1,
+      "cycles_through_edge_formula": 12
+    },
+    {
+      "q": 5,
+      "rank_zero_bases_and_parameters": 480,
+      "rank_one_bases_and_parameters": 0,
+      "total_twelve_cycle_formula": 15625000,
+      "exceptional_parameters": 3,
+      "cycles_through_edge_formula": 96
+    },
+    {
+      "q": 7,
+      "rank_zero_bases_and_parameters": 4032,
+      "rank_one_bases_and_parameters": 0,
+      "total_twelve_cycle_formula": 1936973136,
+      "exceptional_parameters": 3,
+      "cycles_through_edge_formula": 576
+    },
+    {
+      "q": 9,
+      "rank_zero_bases_and_parameters": 18432,
+      "rank_one_bases_and_parameters": 28224,
+      "total_twelve_cycle_formula": 167365651248,
+      "exceptional_parameters": 1,
+      "cycles_through_edge_formula": 5184
+    },
+    {
+      "q": 11,
+      "rank_zero_bases_and_parameters": 66000,
+      "rank_one_bases_and_parameters": 0,
+      "total_twelve_cycle_formula": 1178973845500,
+      "exceptional_parameters": 3,
+      "cycles_through_edge_formula": 6000
+    },
+    {
+      "q": 25,
+      "rank_zero_bases_and_parameters": 6710400,
+      "rank_one_bases_and_parameters": 0,
+      "total_twelve_cycle_formula": 85327148437500000,
+      "exceptional_parameters": 3,
+      "cycles_through_edge_formula": 268416
+    }
+  ],
+  "status": "PASS"
+}
+Negative cycle-count control: PASS (deliberate error rejected)
+Negative Python check under -O: PASS (deliberate error rejected)
+
+All finite, symbolic, and negative checks passed.

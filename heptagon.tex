@@ -1,0 +1,971 @@
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\documentclass[a4paper,11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[left=26mm,right=26mm,top=24mm,bottom=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\F}{\mathbb F}
+\newcommand{\TW}{\mathrm{TW}}
+\newcommand{\doi}[2]{\href{https://doi.org/#1}{#2}}
+\setlength{\emergencystretch}{1.4em}
+\allowdisplaybreaks[1]
+\author{Bernardo Quintero\\[-1pt]\small\href{mailto:bernardo.quintero@gmail.com}{bernardo.quintero@gmail.com}}
+\date{}
+\newcommand{\Mom}{\mathcal M}
+\newcommand{\ex}{\operatorname{ex}}
+\newcommand{\ms}{\boldsymbol\omega}
+\hypersetup{pdftitle={Fourteen-cycles in the Terlep--Williford graphs},
+ pdfauthor={Bernardo Quintero},
+ pdfsubject={A direct proof by moments of plane polygons},
+ pdfkeywords={Terlep--Williford graphs, even cycles, girth, finite fields, polygon moments}}
+\title{\bfseries Fourteen-cycles in the\\Terlep--Williford graphs}
+\begin{document}
+\maketitle
+\vspace{-2.2em}
+\begin{abstract}
+Terlep and Williford constructed dense graphs without fourteen-cycles.
+Their proof used a computer calculation. We give a direct proof over
+every field of characteristic different from two and three, answering
+a question of Lazebnik, Sun and Wang. A fourteen-cycle would project
+to a plane heptagon whose signed area and first and second moments
+all vanish. We prove that such a heptagon must have three consecutive
+collinear vertices, which incidence forbids. Over finite fields we
+determine exactly when a fourteen-cycle occurs, find the girth
+and count the twelve-cycles through each edge.
+\end{abstract}
+
+\section{Introduction}
+
+A graph can have many twelve-cycles and no fourteen-cycle at all.
+The graphs of Terlep and Williford \cite{TW} give an example in
+which the shorter cycles pass through every edge. These graphs
+have two classes of $q^8$ vertices and $q^9$ edges. For infinitely
+many $q$, Terlep and Williford obtained the lower bound
+\[
+                 \ex(n,C_{14})\ge (n/2)^{9/8},
+                 \qquad n=2q^8,
+\]
+where $\ex(n,C_{14})$ is the maximum number of edges in an
+$n$-vertex graph containing no fourteen-cycle.
+
+How can one see the missing cycle directly from the equations of
+the graph? As described by Lazebnik and Wang
+\cite[Section~4.7, pp.~22--23]{LW}, the original argument used
+a Gr\"obner basis computation over the algebraic numbers and
+then passed to finite fields. Lazebnik, Sun and Wang
+\cite[Problem~6]{LSW} asked for a computer-free proof for
+infinitely many $q$. The question appears again as
+Problem~24 of \cite{LW}. We give such a proof and identify the
+exceptional characteristics.
+
+\subsection{The graph and the results}
+
+Let $k$ be a field. We use the seven equations in
+\cite[Section~4.7]{LW}. In the bipartite graph $\TW(k)$ the
+points and the lines are two copies of $k^8$. A point
+$(x,y,a,b,c,d,e,f)$ is incident with a line
+$(m,L,M,N,J,K,R,T)$ precisely when
+\begin{equation}\label{eq:inc}
+\begin{gathered}
+ y+L=xm,\qquad a+M=xL,\qquad b+N=xM,\qquad c+J=xN,\\
+ d+K=yM-2aL+bm,\qquad e+R=xK+yN-3bL+2cm,\\
+ f+T=2yK-3dL+em.
+\end{gathered}
+\end{equation}
+For a fixed line, the abscissa $x$ determines the point.
+For a fixed point, the slope $m$ determines the line. In
+particular $\TW(q)=\TW(\F_q)$ is $q$-regular. All graphs are
+simple. We count cycles up to rotation and reversal.
+
+A closed walk is \emph{cyclically nonbacktracking} if it never
+immediately retraces an edge, including at the join of its last
+and first steps. The main result concerns even these walks.
+
+\begin{theorem}\label{thm:main}
+If $k$ is a field of characteristic different from two and three,
+then $\TW(k)$ has no cyclically nonbacktracking closed walk of
+length fourteen.
+\end{theorem}
+
+Theorem~\ref{thm:main} recovers the exponent of Terlep and
+Williford for every prime power of characteristic at least five.
+The restriction on the field is necessary, with one small exception.
+
+\begin{theorem}\label{thm:iff}
+For a prime power $q$ of characteristic $p$, the graph $\TW(q)$
+contains a fourteen-cycle if and only if $p\in\{2,3\}$ and $q>2$.
+\end{theorem}
+
+The examples for $q=5,7$ in \cite[p.~23]{LW} suggest that the
+girth should be twelve. The statement there that shorter cycles
+are absent needs the qualification that $q$ is odd.
+
+\begin{theorem}\label{thm:girth}
+The girth of $\TW(q)$ is twelve for odd $q$ and eight for even $q$.
+\end{theorem}
+
+A twelve-cycle projects to a hexagon. Its possible shapes
+depend on which of the six moment conditions survive in the field.
+
+\begin{theorem}\label{thm:count}
+Let $q$ be a power of the prime $p$. Every edge of $\TW(q)$ lies
+on exactly $N_{12}(q)$ twelve-cycles, where
+\[
+ N_{12}(q)=(q-1)^2
+ \begin{cases}
+  q^2-7q+16 &\text{if }p\ge5,\\
+  2q^2-11q+18 &\text{if }p=3,\\
+  (q-2)(q^3-7q^2+36q-54) &\text{if }p=2.
+ \end{cases}
+\]
+The total number of twelve-cycles is $q^9N_{12}(q)/12$.
+\end{theorem}
+
+\paragraph{Idea and plan of the proof.}
+The first two coordinates of a point give a vertex in the plane.
+The other six record what happens along a path. Section~\ref{sec:mom}
+shows that returning to the starting point forces six sums over
+the projected polygon to vanish when $2,3\ne0$. This condition
+survives every affine change of axes. We can therefore make a short diagonal
+vertical, even at the cost of making some sides vertical.
+Section~\ref{sec:poly} uses this diagonal to constrain the
+abscissae. Sections~\ref{sec:repeat} and~\ref{sec:generic} rule
+out the two possible types of heptagon.
+Section~\ref{sec:small} treats shorter walks and the exceptional
+characteristics. Section~\ref{sec:count} classifies and counts the
+hexagons that lift to twelve-cycles.
+
+\section{What the last six coordinates measure}\label{sec:mom}
+
+Read the points of a cyclically nonbacktracking walk of length
+$2n$ in order. Their projections form a polygon $P_0,\ldots,P_{n-1}$
+with $P_i=(x_i,y_i)$ and indices taken modulo $n$. Consecutive
+abscissae differ, since they specify distinct points on the same
+line. Consecutive sides have different slopes, since the lines
+through their common point are distinct. In particular every
+three consecutive vertices are noncollinear. We call such a
+polygon \emph{proper}. We allow self-intersections and repeated
+nonconsecutive vertices.
+
+For an oriented side from $P=(X,Y)$ to $Q=(U,V)$ put
+$W=XV-UY$. Define the vector
+\begin{equation}\label{eq:side}
+ \ms(P,Q)= W
+ \begin{pmatrix}
+  1\\ X+U\\ X^2+XU+U^2\\ Y+V\\
+  2XY+XV+UY+2UV\\ Y^2+YV+V^2
+ \end{pmatrix},
+ \qquad
+ \begin{pmatrix} A\\ B\\ C\\ E\\ G\\ H\end{pmatrix}
+   =\sum_{i=0}^{n-1}\ms(P_i,P_{i+1}).
+\end{equation}
+Over the reals these six sums are multiples of the signed
+area and the moments of orders one and two. One can see this by
+adding the oriented triangles $0P_iP_{i+1}$. Over an arbitrary
+field we take \eqref{eq:side} as the definition of the moments.
+
+\begin{lemma}\label{lem:lift}
+A proper plane polygon with no vertical sides lifts to a closed
+walk of $\TW(k)$ if and only if
+\[
+                      A=B=C=2E=2G=6H=0.
+\]
+For each choice of a point over the initial
+vertex there is then exactly one lift, and it is cyclically
+nonbacktracking.
+\end{lemma}
+
+\begin{proof}
+We look for coordinates whose changes depend only on the two
+ends of the projected side. For instance, along a fixed line,
+the change in $a$ equals $(U-X)L=XV-UY$. Multiplying by $x$
+and adding $b$ cancels the next line coordinate $M$.
+Continuing in this way gives the column
+\[
+ \Psi(x,y,a,b,c,d,e,f)=
+ \begin{pmatrix}
+ a\\ xa+b\\ x^2a+xb+c\\ 2ay+d\\
+ 4axy+2by+dx+e\\ 6ay^2+3dy+f
+ \end{pmatrix}.
+\]
+At fixed $(x,y)$ this is a triangular change of the remaining
+six coordinates with diagonal entries one. On a line we have
+\begin{equation}\label{eq:difference}
+              \Delta\Psi=\operatorname{diag}(1,1,1,2,2,6)\,\ms(P,Q).
+\end{equation}
+To verify the last three entries, substitute
+$y=xm-L$, $a=xL-M$, $b=xM-N$ and $c=xN-J$ in \eqref{eq:inc}.
+The coordinates $d,e,f$ are affine functions of $x$, with
+coefficients of $x$ given by
+\[
+ d'=2(mM-L^2),\qquad e'=K+3(mN-LM),\qquad f'=2mK-3d'L+e'm.
+\]
+Taking the difference at $U$ and $X$ gives the last three
+entries in \eqref{eq:difference}, with $W=(U-X)L$.
+These identities use only integer coefficients.
+
+Given a starting point, each successive slope determines the next
+line and the next abscissa determines the next point. On returning
+to the original plane vertex, the point closes up precisely when
+the increments of $\Psi$ sum to zero. By \eqref{eq:difference}
+this is precisely the stated condition.
+Properness and the absence of vertical sides exclude backtracking.
+\end{proof}
+
+The advantage of \eqref{eq:side} is that we can now change axes
+without regard to the original slopes.
+
+\begin{lemma}\label{lem:affine}
+Simultaneous vanishing of the six moments is preserved by affine
+maps of the plane and by reversal of the polygon, over any field.
+\end{lemma}
+
+\begin{proof}
+Reversal negates the sums. To handle affine maps it helps to
+encode the last five entries by a linear form $\ell$. Write
+$h_j(X,U)=\sum_{i=0}^j X^i U^{j-i}$, with $h_{-1}=0$. For
+$j=0,1,2$, form the sums
+\[
+       \Mom_j(\ell)=\sum_{PQ} W\,h_j(\ell(P),\ell(Q)).
+\]
+With $\ell(x,y)=a x+b y$, these are $A$, $aB+bE$ and
+$a^2 C+abG+b^2 H$. Thus all three sums vanish for every $\ell$
+exactly when the six moments vanish. Testing $x,y,x+y$ suffices.
+Adding a constant to $\ell$ merely adds lower-order sums, by
+expansion of $h_j$.
+
+A linear change of coordinates multiplies $W$ by its determinant
+and replaces $\ell$ by another linear form. A translation adds
+to $W$ a term $l(Q)-l(P)$ for a linear form $l$. Put
+$X'=\ell(P)$ and $U'=\ell(Q)$. The identity
+\begin{align*}
+ (l(Q)-l(P))h_j(X',U')
+   &=l(Q)(U')^j-l(P)(X')^j\\
+   &\quad+\big(X'l(Q)-U'l(P)\big)h_{j-1}(X',U')
+\end{align*}
+finishes the proof. The first two terms telescope, and
+$X'l(Q)-U'l(P)$ is a scalar multiple of $W$.
+\end{proof}
+
+The obstruction we need is now entirely planar. In particular it
+is still valid in characteristic three.
+
+\begin{theorem}\label{thm:plane}
+Over a field of characteristic different from two, no proper
+heptagon has all six moments equal to zero.
+\end{theorem}
+
+Together with Lemma~\ref{lem:lift}, this proves
+Theorem~\ref{thm:main}. We prove Theorem~\ref{thm:plane} next.
+
+\section{A short diagonal and a polynomial of degree one}\label{sec:poly}
+
+Let a proper polygon with six or seven vertices have all six
+moments zero. By an affine change of axes we may put
+\begin{equation}\label{eq:triangle}
+                P_0=(0,0),\qquad P_1=(1,0),\qquad P_2=(0,1).
+\end{equation}
+The choice of the diagonal $P_0P_2$ is deliberate. The two
+ends have equal abscissae, yet no side contains both indices.
+This forces a root of the polynomial below.
+
+Write $P(T)=\prod_{i=0}^{n-1}(T-x_i)$. For a side with endpoints
+$(X,Y),(U,V)$ use the rational function
+\[
+       D(T)=\sum_{\text{sides}}\frac{V-Y}{(T-X)(T-U)}.
+\]
+We treat $T$ as an indeterminate. In the product $P(T)D(T)$
+each summand cancels just the two factors indexed by its endpoints,
+including multiplicities.
+
+\begin{lemma}\label{lem:poly}
+Under \eqref{eq:triangle}, if $A=B=C=0$, then $P(T)D(T)$ is
+zero for a hexagon and is $\lambda T$ for a heptagon. In the
+heptagon case, writing $(x_3,x_4,x_5,x_6)=(u,z,d,v)$, one has
+\[
+                      \lambda=(1-u)(1-z)(1-d)(1-v).
+\]
+\end{lemma}
+
+\begin{proof}
+Telescoping the terms $V/(T-U)-Y/(T-X)$ gives
+\[
+                   T D(T)=\sum_{\text{sides}}\frac{W}{(T-X)(T-U)} .
+\]
+On the right the coefficients of $T^{-2},T^{-3},T^{-4}$ in the
+expansion at infinity are precisely $A,B,C$. Thus $D(T)$ starts
+in degree at most $-6$, and the polynomial $P(T)D(T)$ has degree
+at most $n-6$. Every term of the polynomial is divisible by $T$,
+since each side misses at least one of the indices $0,2$.
+For $n=7$, evaluation at $T=1$ gives the formula for $\lambda$.
+Only the sides through vertex $1$ can contribute, and the first
+of them has zero increment in $y$.
+\end{proof}
+
+We use two elementary ways of reading $D$. An abscissa occurring
+just once gives a simple pole. Its residue is the incoming slope
+minus the outgoing slope, which is nonzero by properness.
+A unique vertical side at a given abscissa gives a double pole
+there, since its change in ordinate is nonzero and no other term
+can cancel the double pole. These observations also apply when
+other vertices of the polygon have the same projection as one
+another.
+
+\section{When the numerator vanishes}\label{sec:repeat}
+
+Assume that the characteristic is different from two. Consider
+first a heptagon with $D=0$. Each abscissa occurs at least twice,
+and every abscissa supporting a vertical side supports at least
+two. On the other hand, properness forbids three consecutive
+equal abscissae.
+
+There cannot be just two abscissae. The runs of the two values
+would alternate, each run having size one or two. With seven
+vertices there are either two or three runs of each value.
+With two runs each, the value occurring three times supports
+exactly one vertical side. With three runs each, the value
+occurring four times does so.
+
+There are therefore three values, of multiplicities $3,2,2$.
+Since two vertical sides at the same abscissa would require at
+least four occurrences, no side is vertical. Rename the triple
+value $0$ and the double values $1,z$ by an affine change of $x$.
+Here $z\ne0,1$. The gaps between the zeros contain one, one and
+two entries. The double gap contains both $1$ and $z$, leaving
+one of each for the two single gaps. Up to rotation, reversal and
+interchange of the double values, the only possibilities are
+\begin{equation}\label{eq:words}
+       (0,1,0,1,z,0,z),\qquad (0,1,0,z,0,1,z).
+\end{equation}
+
+For each vertex let its \emph{jump} be the outgoing slope minus
+the incoming slope. None is zero. Partial fractions in $D=0$
+show that the jumps at each abscissa sum to zero, a property
+unchanged by the renaming above. In the two cases of
+\eqref{eq:words} the jumps are therefore of the form
+\[
+     (a,c,b,-c,f,-a-b,-f),\qquad
+     (a,c,b,f,-a-b,-c,-f),
+\]
+respectively. Translate and shear vertically to make the first
+ordinate and the incoming slope there both zero. For jumps
+$b_i$ the ordinates are now given by
+$y_j=\sum_{i<j}b_i(x_j-x_i)$.
+
+In the first case the ordinates are
+$(0,a,-c,a+b,(a+b)z,-fz,0)$. Substituting them in the moments
+gives
+\[
+                  G-2zE=-2bc(z-1)\ne0.
+\]
+In the second case the ordinates are
+\[
+          (0,a,-c,(a+b)z+c(z-1),-c-fz,f(1-z),0).
+\]
+Here $G-2zE=2c(z-1)(a-f(z-1)^2)$, so vanishing forces
+$a=f(z-1)^2$. With this substitution the two remaining sums
+satisfy the identity
+\[
+       H-(bz+cz-2c+fz^3-2fz^2)E=bcfz^2.
+\]
+It follows by collecting the terms of \eqref{eq:side} in $b$.
+The right hand side is nonzero, again a contradiction.
+
+\section{When the numerator is nonzero}\label{sec:generic}
+
+We now have $P(T)D(T)=\lambda T$ with $\lambda\ne0$.
+Write the abscissae as $(0,1,0,u,z,d,v)$. Every nonzero value
+that occurs is a pole of order equal to its multiplicity.
+A pole has order at most two, and a double pole requires a
+vertical side. Thus a nonzero abscissa occurs once or twice
+consecutively. Zero occurs twice or three times. In the latter
+case two of its occurrences must be consecutive.
+
+In particular $z,d\ne0$, since neither position is next to
+the zeros at $0,2$. At least one of $u,v$ is nonzero. Reversing
+the order around vertex $1$ if necessary, we may take $v\ne0$.
+The restrictions on repeated abscissae, together with the formula
+for $\lambda$, give
+\begin{equation}\label{eq:units}
+ \begin{gathered}
+       dvz(u-d)(u-v)(z-v)\ne0,\\
+       (u-1)(v-1)(z-1)(d-1)\ne0.
+ \end{gathered}
+\end{equation}
+We do not need $u\ne0$, or even that consecutive abscissae differ.
+
+Keeping $x$ fixed, choose the ordinate by an affine change so
+that $y_0=0$, $y_2=1$ and $y_6=0$. This is possible because
+$P_0,P_2$ are distinct and $v\ne0$. Our coordinates are now
+\begin{equation}\label{eq:normal}
+\begin{pmatrix}x_i\\y_i\end{pmatrix}_{i=0}^6
+  =\begin{pmatrix}0&1&0&u&z&d&v\\0&h&1&r&s&t&0\end{pmatrix}.
+\end{equation}
+The turns at vertices $0$ and $2$ are nonzero, so
+\begin{equation}\label{eq:turns}
+                       vh\ne0,\qquad 1-u-r+uh\ne0 .
+\end{equation}
+
+The first three moments are linear in the ordinates and determine
+$r,s,t$. Among the remaining moments, $G-2E$ eliminates $h$.
+We first use this combination to show that $d+z=1$.
+With that relation in hand, $E=0$ determines $h$, and $H$ factors
+as a nonzero multiple of the product of the two turns in
+\eqref{eq:turns}.
+
+\subsection{A relation among the abscissae}
+
+For the differences that occur in the calculation, put
+\[
+      \delta=u-d,\qquad \sigma=u-v,\qquad \tau=z-v .
+\]
+Write $\kappa=d+z-1$ and $\gamma=-(d-1)(z-1)/v$.
+With $(r,s,t)=(u-1)(R,S,T)$, the linear system $A=B=C=0$
+becomes
+\begin{equation}\label{eq:linear}
+       dzR=\gamma-\kappa,\qquad
+       \sigma\tau T=\gamma,\qquad
+       \delta S=1+zR-\tau T .
+\end{equation}
+Here is a way to check the reduction. The column of $y_i$
+in $A,B,C$, for three successive abscissae
+$(a,b,c)=(x_{i-1},x_i,x_{i+1})$, is
+\[
+        (a-c)\big(1,\ a+b+c,\ a^2+b^2+c^2+ab+ac+bc\big)^{\mathsf T}.
+\]
+The columns for $r,s,t$ have determinant $dvz\delta\sigma\tau$,
+and the right hand side is $(u-1,u^2-1,u^3-1)^{\mathsf T}$.
+Substitution of \eqref{eq:linear} in these three rows verifies
+the unique solution.
+
+The key cancellation is
+\begin{equation}\label{eq:key}
+       \delta\sigma\,\frac{G-2E}{2(u-1)^2}
+          =-\frac{\gamma v(v-1)^2}{dz\tau}\,\kappa .
+\end{equation}
+We detail the factorization so that no polynomial elimination
+algorithm is needed. Write $J=(G-2E)/(2(u-1)^2)$ and put
+$f(a)=a(a-1)$. The two sides through vertex $1$ make the
+dependence on $h$ cancel. The remaining expansion gives
+\begin{align*}
+ 2J={}&-1-2uR-z(2u+z-2)R^2+\delta(u+d+2z-2)S^2\\
+      &+\tau(z+v+2d-2)T^2
+          +2(f(u)-f(z))RS+2(f(z)-f(d))ST.
+\end{align*}
+Put $c=1+zR$. Replace $\delta S$ by $c-\tau T$, and use
+$dzR=\gamma-\kappa$. The coefficients of $1,T,T^2$ in
+$\delta J$ are then, in order,
+\[
+ \begin{aligned}
+ &\kappa(1+R)+\gamma R(u+z-1),\\
+ &-\tau(u+z-1)(1+uR)+(v-d)\kappa c,\\
+ &\sigma\tau\kappa .
+ \end{aligned}
+\]
+Multiplying by $\sigma$ and using $\sigma\tau T=\gamma$ yields
+\[
+ \delta\sigma J
+ =\kappa\sigma(1+R)-\gamma(u+z-1)(1+vR)
+       +\frac{\gamma\kappa}{\tau}\big((v-d)c+\gamma\big).
+\]
+The first equation in \eqref{eq:linear}, together with the
+definitions of $\gamma$ and $\kappa$, gives
+\[
+ dz(1+R)=\gamma(1-v),\quad
+ dz(1+vR)=\kappa(1-v),\quad
+ (v-d)c+\gamma=(v-1)(1-z)/d.
+\]
+Factoring out $\gamma\kappa(1-v)/(dz\tau)$ now leaves
+$-(v+z-1)(z-v)-z(1-z)=-v(1-v)$, proving \eqref{eq:key}.
+Since $G=E=0$ and all other factors on the right of
+\eqref{eq:key} are nonzero, we conclude that
+\begin{equation}\label{eq:sum}
+                              d+z=1 .
+\end{equation}
+
+\subsection{The last moment}
+
+We show that under \eqref{eq:linear}, \eqref{eq:sum} and $E=0$,
+\begin{equation}\label{eq:final}
+                  (u-1)(v-1)H= v h(1-u-r+uh).
+\end{equation}
+The first equation of \eqref{eq:linear} now gives
+$r=(1-u)/v\ne0$. Put $i=s/r$, $j=t/r$ and
+$\eta=(1-j)/\delta$. The remaining linear equations give
+\begin{equation}\label{eq:ratios}
+ i=\tau\eta,\qquad \sigma\tau j=zd,\qquad
+ i+j=1+(1-u-v)\eta .
+\end{equation}
+To see the last equality, use $j=1-\delta\eta$ and
+$\tau-\delta=1-u-v$.
+
+Substitute $s=ir$, $t=jr$ into $E,H$ and use both $1-u=vr$
+and $\delta i=\tau(1-j)$ before collecting powers of $r$.
+This gives
+\[
+         E=h-\sigma r+r^2 e,\qquad
+         H=h^2+h-\sigma r-u r^2+r^3 g,
+\]
+where
+\begin{align*}
+ e&=-z+\tau j^2+i\big(\sigma+(v-d)j\big),\\
+ g&=-z+\tau j^3+i^2\big(\sigma+(v-d)j\big)
+                       +i\big(u-z+(z-d)j^2\big).
+\end{align*}
+The useful combinations are
+\begin{equation}\label{eq:eg}
+       e+v=-i(v-d+\sigma j)=v(v-1)\eta,\qquad
+       g=e+(i+j)(e+v).
+\end{equation}
+For the first, use $\delta i=\tau(1-j)$ and
+$(v-d)\tau+zd=v(1-v)$ together with \eqref{eq:ratios}.
+For the second, expanding the difference and replacing
+$\delta i$ by $\tau(1-j)$ suffices.
+
+From $E=0$ and \eqref{eq:eg} we obtain
+\[
+ h=-r(v-1)(1+vr\eta),\qquad
+ 1-u-r+uh=v(v-1)r^2(1-u\eta).
+\]
+In $H$ eliminate $h-\sigma r$ using $E=0$. Then
+\begin{align*}
+ H&=h^2+r^2\big(-u+(r-1)e+r(i+j)(e+v)\big)\\
+  &=vr^2(v-1)(1+vr\eta)(1-u\eta).
+\end{align*}
+For the last line, replace $i+j$ by $1+(1-u-v)\eta$ and
+$vr$ by $1-u$. Comparing the three factorizations proves
+\eqref{eq:final}. Its right hand side is nonzero by
+\eqref{eq:turns}, contrary to $H=0$.
+This completes the proof of Theorem~\ref{thm:plane}.
+
+\section{Shorter walks and small characteristics}\label{sec:small}
+
+We return to the incidence equations. This time we follow lines
+and record changes of slope. The calculation works in every
+characteristic, including the two in which \eqref{eq:difference}
+loses information.
+
+\subsection{The first possible cycle}
+
+Suppose a walk moves from a line through its point of abscissa
+$x$ to the line of slope $m+b$ through that point. By subtraction
+in \eqref{eq:inc}, the increments in the first five line coordinates
+and in the sixth are
+\begin{equation}\label{eq:diff}
+ \begin{aligned}
+   \Delta(m,L,M,N,J)&=b(1,x,x^2,x^3,x^4),\\
+   \Delta K&=b(x^3m-3x^2L+3xM-N).
+ \end{aligned}
+\end{equation}
+In a cyclically nonbacktracking closed walk all slope changes
+$b_i$ are nonzero and adjacent abscissae differ, also across the join.
+
+\begin{lemma}\label{lem:girth}
+The graph $\TW(k)$ has no cycles of lengths four, six or ten.
+In characteristic different from two it has no eight-cycle either.
+\end{lemma}
+
+\begin{proof}
+If there are at most five distinct abscissae, summing the first
+line of \eqref{eq:diff} and inverting the Vandermonde matrix
+shows that the increments at each abscissa sum to zero.
+Every abscissa therefore occurs at least twice. With two or
+three steps from line to line this is impossible. With five steps
+there are at most two abscissae, which cannot alternate around
+an odd cycle.
+
+With four steps the only possibility has abscissae $(x,y,x,y)$
+and increments $(a,b,-a,-b)$. A preceding step at $x$ with
+increment $a$ changes the expression in parentheses in the
+second line of \eqref{eq:diff}, evaluated at $y$, by $a(y-x)^3$.
+Thus the net change in $K$ is $2ab(y-x)^3$, nonzero outside
+characteristic two.
+\end{proof}
+
+If a cyclically nonbacktracking closed walk repeats a vertex
+before it ends, the two arcs between repetitions each contain a
+cycle. Within either arc take a shortest segment with equal
+endpoints. It has length at least three, since an immediate
+reversal is forbidden. Thus any such closed walk shorter than
+twice the girth is a cycle.
+
+Starting at the zero line, alternate abscissae $0,1$ and increase
+the slope by one at every step. Substitution in \eqref{eq:inc}
+gives the lines
+\[
+              (4,2,2,2,2,2,4,4),\qquad
+              (6,3,3,3,3,3,6,6)
+\]
+after four and six steps respectively. We obtain an eight-cycle
+in characteristic two and a twelve-cycle in characteristic three.
+Together with Lemma~\ref{lem:girth} this proves the girth
+assertion in these two characteristics.
+
+In fact $\TW(2)$ is a disjoint union of $64$ eight-cycles.
+From any line over $\F_2$ a step at $x$ has
+$\Delta K=x(m+L+M)+N$, $\Delta R=0$ and $\Delta T=R$ by
+\eqref{eq:inc}. Thus the same four alternating steps return every
+line to itself. Each component is a cycle since the graph is
+$2$-regular, and there are $2\cdot2^8$ vertices.
+
+\subsection{A family of fourteen-cycles}
+
+Suppose $q>2$. The following walk closes precisely in the two
+exceptional characteristics. Take $\theta\in\F_q\setminus\{0,1\}$
+and write $a=(\theta-1)^2$ and $c=\theta^2(\theta-1)$.
+Starting at the zero line, take the abscissae and slope changes
+\begin{equation}\label{eq:exception}
+\begin{aligned}
+ (x_i)&=(0,1,0,\theta,0,1,\theta),\\
+ (b_i)&=(a,c,-\theta a,1,(\theta-1)^3,-c,-1).
+\end{aligned}
+\end{equation}
+Every change is nonzero and consecutive abscissae are distinct.
+
+After six steps the line is
+\[
+        (1,\theta,\theta^2,\theta^3,\theta^4,0,0,6\theta^5(\theta-1)^3).
+\]
+The seventh step leaves only the last coordinate, unchanged.
+For a direct check, at each step write the current point as
+$(x,y,A_0,B_0,C_0,d,e,f)$. After updating the first five
+coordinates by \eqref{eq:diff}, use
+\[
+ \begin{aligned}
+ \Delta K &= y\Delta M-2A_0\Delta L+B_0b_i,\\
+ \Delta R &= x\Delta K+y\Delta N-3B_0\Delta L+2C_0b_i,\\
+ \Delta T &= 2y\Delta K-3d\Delta L+eb_i .
+ \end{aligned}
+\]
+The intermediate values are given in Table~\ref{tab:small}.
+All entries are polynomials over the integers.
+
+\begin{table}[htb]
+\centering
+\caption{Last three line coordinates in \eqref{eq:exception}.
+For $D=\theta^2(\theta-1)^3$, multiply the displayed entries by
+$D,D,2D$, respectively, before reducing in the field.}\label{tab:small}
+\smallskip
+\begin{tabular}{crrl}
+\toprule
+Step & Factor of $K$ & Factor of $R$ & Factor of $T$\\
+\midrule
+1&0&0&$0$\\
+2&1&2&$(\theta-1)^2$\\
+3&$\theta+1$&$2(\theta+1)$&$-(\theta-1)(\theta^3-2\theta^2+\theta+1)$\\
+4&$\theta$&$2\theta$&$-(\theta^4-5\theta^3+5\theta^2-4\theta+1)$\\
+5&$-(\theta-1)$&$-2(\theta-1)(\theta+1)$&$3\theta^3+\theta^2-2\theta+1$\\
+6&0&0&$3\theta^3$\\
+7&0&0&$3\theta^3$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In characteristic two or three the walk closes, and it is a cycle
+since $14<2\cdot8$. Over $\F_2$ two abscissae cannot alternate for
+seven steps around a cycle. Theorem~\ref{thm:main} excludes all
+other characteristics, proving Theorem~\ref{thm:iff}.
+
+\section{Twelve-cycles}\label{sec:count}
+
+A proper hexagon with no vertical side that passes the test of
+Lemma~\ref{lem:lift} lifts to a cycle, since $12$ is less than
+twice the girth. In odd characteristic the six vertices of such
+a hexagon must alternate between two parallel lines. We first
+prove this geometric fact, then count the possible lifts.
+In even characteristic the test reduces to a linear system.
+
+\subsection{Why two parallel lines occur}
+
+Suppose that the characteristic is odd and $A=B=E=0$. The
+second moments define a quadratic form on linear functions
+$\ell(x,y)=a x+b y$ with matrix
+\[
+              \mathcal Q=
+                 \begin{pmatrix} C&G/2\\G/2&H\end{pmatrix}.
+\]
+By the proof of Lemma~\ref{lem:affine}, a translation leaves
+this matrix unchanged. An invertible linear map acts by
+congruence and multiplication by its determinant. Thus the rank
+does not depend on our choice of coordinates. Lemma~\ref{lem:lift}
+gives rank zero for $p\ge5$ and rank at most one for $p=3$.
+
+\begin{lemma}\label{lem:parallel}
+Let a proper hexagon over a field of characteristic different
+from two satisfy $A=B=E=0$ and $\det\mathcal Q=0$. The three
+even vertices lie on a line and the three odd vertices lie on a
+distinct parallel line.
+\end{lemma}
+
+\begin{proof}
+Suppose instead that the even vertices form a triangle.
+Make them $(0,0),(1,0),(0,1)$, in that order, and write the
+intervening odd vertices as $(a,b),(c,d),(e,f)$. The equations
+for the three lower moments are
+\[
+ \begin{aligned}
+ 0 &= c+d-b-e,\\
+ 0 &=-b(a+1)+d(1+c)+c^2-e^2,\\
+ 0 &=-b^2+d^2+c(d+1)-e(1+f).
+ \end{aligned}
+\]
+Set $S=b+e-1$ and $\rho=c-e$. Properness gives $beS\ne0$,
+since no odd vertex lies on the line through its two neighbours
+and $c+d=b+e$. Solving in turn for $d,a,f$ gives
+\[
+ P_1=(e+\rho S/b,b),\qquad
+ P_3=(e+\rho,b-\rho),\qquad P_5=(e,b-\rho S/e).
+\]
+Here $\rho\ne0$, since otherwise the three odd vertices coincide.
+In these coordinates the second moments are easy to evaluate.
+Only four sides contribute, with successive cross products
+$-b,d,c,-e$. Substitution in \eqref{eq:side} gives
+\[
+ \mathcal Q=-\rho^2 S
+    \begin{pmatrix}(e-1)/b&1\\1&(b-1)/e\end{pmatrix},
+ \qquad
+ \det\mathcal Q=-\frac{\rho^4 S^3}{be}\ne0,
+\]
+a contradiction.
+
+We may therefore put $P_{2i}=(r_i,0)$ and
+$P_{2i+1}=(a_i,b_i)$ for $i$ modulo three.
+The differences $\delta_i=r_i-r_{i+1}$ are nonzero by properness.
+By telescoping and by $A=E=0$,
+\[
+             \sum_i\delta_i=\sum_i\delta_i b_i
+                      =\sum_i\delta_i b_i^2=0.
+\]
+Grouping equal $b_i$ and applying the Vandermonde determinant
+shows that no value can occur just once. Thus all three $b_i$
+are equal, and properness makes their common value nonzero.
+\end{proof}
+
+\subsection{Counting in odd characteristic}
+
+Write $O=P_0$, $U=P_1-P_0$ and $V=P_2-P_0$. In the affine
+coordinates with origin $O$ and basis $U,V$, the lemma gives
+\begin{equation}\label{eq:columns}
+       x=(0,1,0,1,0,1),\qquad y=(0,0,1,r,h,t).
+\end{equation}
+Here $h\ne0,1$ and $r\ne0$. In these coordinates
+\[
+    A=B=C=0,\qquad G=2E,\qquad E=(h-1)r-ht.
+\]
+Since the first moments vanish in every coordinate system, we
+have $t=(h-1)r/h$. The three ordinates in each column are now
+distinct, so every such choice gives a proper hexagon.
+Its last moment is
+\[
+                       H=r(h-1)(h+r)/h.
+\]
+
+\paragraph{Rank zero.}
+All six moments vanish precisely when $r=-h$. In the original
+coordinates the vertices are therefore
+\begin{equation}\label{eq:hex}
+          O+(0,\ U,\ V,\ U-hV,\ hV,\ U+(1-h)V).
+\end{equation}
+Here $O$ is added to each entry. The first three vertices determine
+the origin and basis, and the fifth determines $h$.
+
+We still have to exclude vertical sides. Write $U_x,V_x$ for
+the first coordinates of $U,V$. If $V_x=0$, there are $q-1$
+choices of $V$ and $q(q-1)$ choices of $U$, all admissible.
+If $V_x\ne0$, consecutive differences in \eqref{eq:hex} give
+the condition
+\[
+ U_x/V_x\notin S_h,\qquad S_h=\{0,1,h+1,2h,2h-1,h-1\}.
+\]
+There are $q(q-1)$ choices of $V$, then $q-|S_h|$ choices of
+$U_x$ and $q-1$ of $U_y$. Thus the total number of bases and
+parameters is
+\[
+                      q(q-1)^2\sum_{h\ne0,1}(q+1-|S_h|).
+\]
+Comparing the six expressions, a coincidence requires
+$h\in\{-1,2,1/2\}$. For $p\ge5$ these are three distinct
+parameters, each with $|S_h|=4$. For $p=3$ they coincide at
+$-1$, where $S_h=\{0,1\}$. Hence the sum is
+\[
+             \begin{cases}
+               q^2-7q+16 &\text{if }p\ge5,\\
+               q^2-7q+14 &\text{if }p=3 .
+             \end{cases}
+\]
+For $p\ge5$ this gives a twelve-cycle in every case, completing
+the proof of Theorem~\ref{thm:girth}.
+
+\paragraph{Rank one.}
+This case occurs only for $p=3$. The kernel of $\mathcal Q$
+is spanned by the original $x$-coordinate, since $C=G=0$ and
+$H\ne0$. In \eqref{eq:columns} the kernel is spanned by the
+linear part of the new abscissa, for the same reason. The two
+linear forms are therefore proportional. In particular the two
+columns must be vertical in the original plane. Conversely, when
+$V_x=0$, every choice in \eqref{eq:columns} with $r\ne-h$
+and $t=(h-1)r/h$ gives a lift. Indeed all sides are nonvertical,
+the lower moments vanish and the original abscissa lies in the
+kernel. There are $q(q-1)^2$ choices of basis and $q-2$ choices
+each of $h$ and $r$. This adds $(q-2)^2$ to the sum for $p=3$.
+
+Each choice of basis and parameters admits $q^2$ origins and
+$q^6$ initial points above each origin. This counts a cycle
+twelve times, once for each of its six starting points and each
+direction. We have proved the total in Theorem~\ref{thm:count}
+for odd $q$.
+
+\subsection{Counting in even characteristic}
+
+When $p=2$, the last three entries of $\Psi$ reduce to
+$d$, $dx+e$ and $dy+f$. They are constant on each line by
+\eqref{eq:difference}. Giving a line their common values
+partitions $\TW(q)$ into $q^3$ disjoint copies of the
+Wenger graph $W_4(q)$ in the coordinates of
+\cite[Section~4.4.1]{LW}. Indeed the first four equations in
+\eqref{eq:inc} define that graph. For a given triple of values,
+a point of $W_4(q)$ has a unique lift by triangularity. A line
+also has a unique lift, determined by its point at $x=0$ and its
+slope. All lifted points on it have the prescribed triple.
+
+Fix an edge and traverse it from point to line. Let $x_i$ be the
+successive abscissae and let $b_i$ be the changes of slope at
+these points, with $0\le i<6$. The initial $x_0$ and the first
+outgoing slope are fixed. A twelve-cycle amounts to a choice of
+these data with $b_i\ne0$, cyclically consecutive abscissae
+distinct and
+\[
+                       \sum_{i=0}^5 b_i x_i^j=0
+                                  \qquad(0\le j\le4).
+\]
+Indeed, these equations are necessary and sufficient for the
+first five line coordinates to return to their initial values
+by \eqref{eq:diff}. The lift just described gives closure in
+$\TW(q)$. To reconstruct the walk, take the steps at
+$x_1,\ldots,x_5,x_0$ in that order. It is simple since $12<16$.
+The prescribed first edge fixes the direction, so there is no
+factor of two.
+
+With at most five different abscissae, the changes must sum to
+zero separately at each value by the Vandermonde argument of
+Lemma~\ref{lem:girth}. There are three possibilities.
+\begin{itemize}
+\item With two values they alternate. There are $q-1$ choices for
+the second value. Each triple of nonzero changes with sum zero
+can be chosen in $(q-1)(q-2)$ ways.
+\item With three values each occurs twice. There are
+$\binom{q-1}{2}$ choices of the other values. Calling $x_0$
+zero and the next value one just for this list, the words are
+\[
+            010212,\quad012012,\quad012021,\quad012102.
+\]
+Either of the other values can play the role of one. Each word
+admits $(q-1)^3$ choices of changes.
+\item With six values the other abscissae can be chosen in
+$(q-1)(q-2)(q-3)(q-4)(q-5)$ ways. The coefficient matrix has a
+one-dimensional kernel. Each nonzero vector in it has full
+support, since any five columns are independent.
+\end{itemize}
+Thus the count through an edge is
+\[
+ (q-1)^3(q-2)^2+4(q-1)^4(q-2)
+                +(q-1)^2(q-2)(q-3)(q-4)(q-5).
+\]
+This is the last expression in Theorem~\ref{thm:count}.
+
+\subsection{Why the count is uniform}
+
+In odd characteristic we counted all twelve-cycles together.
+It remains to prove that each edge occurs equally often.
+Terlep and Williford~\cite{TW} report transitivity on three-edge
+paths. Here is a direct proof of edge transitivity in our
+coordinates, valid also in the exceptional characteristics.
+
+Write a point as $(P,Z)$, where $P=(x,y)$ and $Z$ is obtained
+from $\Psi$ by dividing each entry by its multiplier in
+\eqref{eq:difference} whenever this multiplier is nonzero.
+An entry with zero multiplier is left unchanged. Then the
+increment of $Z$ on a side is $\ms_*(P,Q)$, obtained from
+$\ms(P,Q)$ by replacing the inactive entries by zeros.
+Consider the plane map
+\[
+               \gamma(x,y)=(x+a,y+b+\mu x).
+\]
+The proof of Lemma~\ref{lem:affine}, before summing over the
+sides, gives
+\begin{equation}\label{eq:liftidentity}
+      \ms_*(\gamma P,\gamma Q)
+       = M_\gamma\ms_*(P,Q)+B_\gamma(Q)-B_\gamma(P)
+\end{equation}
+for a constant invertible matrix $M_\gamma$ and a vector of
+polynomials $B_\gamma$. To see this, retain the telescoping
+terms as endpoint differences and collect the remaining
+coefficients in $M_\gamma$. The shear replaces $y$ by $y+\mu x$.
+In the order $A,B,E,C,G,H$ this gives a lower triangular matrix
+with diagonal one. A translation contributes only lower orders
+and endpoint differences. In characteristic three, none of the
+first five entries needs $H$. In characteristic two the active
+entries $A,B,C$ involve only the linear form $x$ in the proof of
+Lemma~\ref{lem:affine} and also transform among themselves.
+For the inactive entries take the corresponding rows of the
+identity in $M_\gamma$ and zeros in $B_\gamma$.
+
+For any constant vector $w\in k^6$ the point map
+\[
+       (P,Z)\longmapsto
+       (\gamma P,M_\gamma Z+B_\gamma(P)+w)
+\]
+is a bijection. Each line is determined by its slope and its point
+at $x=0$. Its image lies on the line of slope $m+\mu$ through
+the image of that point by \eqref{eq:liftidentity}. It fills this
+line since $x+a$ runs through the field. Conversely, a target
+line determines the old slope by subtracting $\mu$, and its point
+at $x=a$ determines the old point at $x=0$ by the inverse point
+map. This gives a bijection on lines and preserves incidence in
+both directions.
+
+The parameter $\mu$ can prescribe the image slope. We can then
+choose $a,b$ to prescribe the image plane point and $w$ to
+prescribe its last six coordinates. This proves transitivity on
+edges. Dividing twelve times the cycle count by $q^9$ gives the
+number through each edge, completing Theorem~\ref{thm:count}.
+
+\section*{Verification and disclosure}
+
+The proofs above require no computer calculation. The accompanying
+Lean formalization proves the planar obstruction, the exclusion of
+cyclically nonbacktracking walks in Theorem~\ref{thm:main} and the
+finite-field classification in Theorem~\ref{thm:iff}. It uses the
+seven incidence equations and the usual cycle graph on fourteen
+vertices. The girth and enumeration results are proved in
+Sections~\ref{sec:small} and~\ref{sec:count}. Separate scripts
+check the polynomial identities and enumerate short cycles through
+a fixed edge in small fields, including $\F_4,\F_8$ and $\F_9$.
+
+\medskip
+\noindent The author used AI in the research, Lean formalization, verification and writing of this work.
+
+\begin{thebibliography}{9}
+
+\bibitem{LSW}
+F.~Lazebnik, S.~Sun and Y.~Wang,
+\href{https://bpb-us-w2.wpmucdn.com/sites.udel.edu/dist/3/7714/files/2022/03/Lazebnik_Sun_Wang_12_2016.pdf}{Some families of graphs,
+hypergraphs and digraphs defined by systems of equations: a survey},
+\emph{Lect. Notes Semin. Interdiscip. Mat.} \textbf{14} (2017), 105--142.
+
+\bibitem{LW}
+F.~Lazebnik and Y.~Wang, \doi{10.37236/14054}{Some families of graphs,
+hypergraphs and digraphs defined by triangular systems of polynomial
+equations}, \emph{Electron. J. Combin.} (2026), Dynamic Survey~28.
+
+\bibitem{TW}
+T.~A. Terlep and J.~Williford, \doi{10.1137/11085298X}{Graphs from generalized
+Kac--Moody algebras}, \emph{SIAM J. Discrete Math.} \textbf{26} (2012), 1112--1120.
+\end{thebibliography}
+\end{document}
