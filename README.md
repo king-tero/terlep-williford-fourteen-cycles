@@ -3,6 +3,9 @@
 Bernardo Quintero
 
 [![Verify the article package](https://github.com/king-tero/terlep-williford-fourteen-cycles/actions/workflows/verify.yml/badge.svg)](https://github.com/king-tero/terlep-williford-fourteen-cycles/actions/workflows/verify.yml)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25502380.svg)](https://doi.org/10.5281/zenodo.25502380)
+
+**DOI:** [`10.5281/zenodo.25502380`](https://doi.org/10.5281/zenodo.25502380) · **certXiv:** [certxiv:2612.00151](https://certxiv.org/abs/certxiv:2612.00151) · **Author:** Bernardo Quintero ([ORCID: 0009-0001-4667-150X](https://orcid.org/0009-0001-4667-150X))
 
 [Article](heptagon.pdf) · [Source](heptagon.tex) · [Formal statements](validation/report/statements.txt)
 
